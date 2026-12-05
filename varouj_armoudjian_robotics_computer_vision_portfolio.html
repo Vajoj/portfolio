@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Varouj Armoudjian | Robotics, Computer Vision & Embedded Systems</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: '#0B0F19',
+            card: '#111827',
+            border: '#1F2937',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-3 h-3 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform shadow-[0_0_12px_rgba(34,211,238,0.8)]"></span>
+        <span class="font-bold tracking-tight text-white text-base sm:text-lg">Varouj Armoudjian</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-cyan-400 transition-colors">Engineering Projects</a>
+        <a href="#skills" class="hover:text-cyan-400 transition-colors">Technical Stack</a>
+        <a href="#about" class="hover:text-cyan-400 transition-colors">Beyond the Bench</a>
+        <a href="#contact" class="px-4 py-2 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20 transition-all">Get in Touch</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Open Navigation" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-2">
+      <a href="#projects" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-900">Engineering Projects</a>
+      <a href="#skills" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-900">Technical Stack</a>
+      <a href="#about" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-900">Beyond the Bench</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-cyan-300 bg-cyan-500/10">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-900">
+    <!-- Subtle Ambient Glow -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-24 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute top-20 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <!-- Availability & Visa Badge -->
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-mono text-slate-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>First-Class BEng (Hons) Robotics</span>
+          <span class="text-slate-600">•</span>
+          <span class="text-cyan-300">UK Graduate Visa (No Sponsorship Needed) &amp; Global/Remote</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+          Building systems that <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-300">perceive, measure, and interact</span> with the physical world.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+          I’m a Robotics Engineering graduate who loves both ends of the stack: bare-metal microcontroller firmware, FPGAs, and oscilloscope signal debugging on one side—and color-space computer vision, ROS localization, and interactive systems on the other.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="#projects" class="px-6 py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/20">
+            Explore Case Studies
+          </a>
+          <a href="https://github.com/Vajoj" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-medium text-sm transition-all inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            <span>GitHub (@Vajoj)</span>
+          </a>
+          <a href="https://www.linkedin.com/in/varouj-armoudjian-6421922a9/" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-medium text-sm transition-all inline-flex items-center gap-2">
+            <span>LinkedIn</span>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <button id="heroCopyEmailBtn" class="px-5 py-3.5 rounded-2xl bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 font-mono text-xs sm:text-sm transition-all">
+            Copy Email
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Engineering Highlights Strip -->
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+          <div class="text-xs font-mono text-cyan-400 mb-1">DEGREE</div>
+          <div class="text-lg sm:text-xl font-bold text-white">First-Class BEng</div>
+          <div class="text-xs text-slate-400 mt-0.5">Robotics (Hons) • UWE Bristol</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+          <div class="text-xs font-mono text-amber-400 mb-1">EMBEDDED &amp; SIGNALS</div>
+          <div class="text-lg sm:text-xl font-bold text-white">240 ns Register I/O</div>
+          <div class="text-xs text-slate-400 mt-0.5">STM32 C, VHDL/FPGA, Tektronix</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+          <div class="text-xs font-mono text-emerald-400 mb-1">VISION &amp; SLAM</div>
+          <div class="text-lg sm:text-xl font-bold text-white">0.49m EKF Error</div>
+          <div class="text-xs text-slate-400 mt-0.5">OpenCV, CNNs, ROS, LIDAR</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+          <div class="text-xs font-mono text-purple-400 mb-1">ACTIVE R&amp;D</div>
+          <div class="text-lg sm:text-xl font-bold text-white">Botanist Vision Rig</div>
+          <div class="text-xs text-slate-400 mt-0.5">RS485 Modbus + Deterministic CV</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Selected Engineering Work</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">Projects &amp; Case Studies</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Click any project to inspect the full engineering breakdown, signal/vision pipeline, and honest lessons learned.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div id="filterBar" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-medium bg-cyan-500 text-slate-950 transition-all">All (5)</button>
+          <button data-filter="vision" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all">Computer Vision</button>
+          <button data-filter="embedded" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all">Embedded &amp; Signals</button>
+          <button data-filter="robotics" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all">Robotics &amp; Systems</button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cards injected dynamically by JS for clean modal synchronization -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Stack & Experience Section -->
+  <section id="skills" class="py-20 border-t border-slate-900 bg-slate-900/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Capabilities &amp; Background</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">Technical Stack &amp; Field Experience</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <!-- Skill Pillar 1 -->
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Computer Vision &amp; AI</h3>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+            Deterministic color-space segmentation, morphological filtering, Watershed instance splitting, and lightweight CNNs.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-cyan-300 border border-slate-800">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-cyan-300 border border-slate-800">OpenCV</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">NumPy</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">CNNs / YOLOv8</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">HSV / LAB Spaces</span>
+          </div>
+        </div>
+
+        <!-- Skill Pillar 2 -->
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Embedded, FPGA &amp; Signals</h3>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+            Register-level ARM firmware, hardware timers, serial buses, digital logic synthesis, and physical bench probing.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-slate-800">Embedded C (STM32)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-slate-800">VHDL / Quartus</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">UART / I²C / RS485</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">Oscilloscopes</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">Multisim / EAGLE</span>
+          </div>
+        </div>
+
+        <!-- Skill Pillar 3 -->
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Robotics, Simulation &amp; CAD</h3>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+            Probabilistic state estimation, LIDAR occupancy mapping, 3D mechanical modeling, and live VR hardware troubleshooting.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-emerald-300 border border-slate-800">ROS / Gazebo</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-emerald-300 border border-slate-800">MATLAB</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">EKF / Particle Filter</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">Fusion 360 / SolidWorks</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">AutoCAD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practical Work Experience Timeline -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800/90">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-mono text-cyan-400">SEP 2024 – 2026 • PORTISHEAD, UK</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">VR &amp; Live Systems</span>
+          </div>
+          <h4 class="text-lg font-bold text-white">Event Host &amp; VR Systems Operator — Active Reality</h4>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Operated Vex Play arena software and performed real-time headset, tracking, and network troubleshooting under live customer pressure—maintaining smooth immersive sessions and earning 20+ five-star reviews.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800/90">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-mono text-amber-400">JUN 2023 – AUG 2024 • KUWAIT</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-amber-500/10 text-amber-300 border border-amber-500/20">Industrial Hardware</span>
+          </div>
+          <h4 class="text-lg font-bold text-white">Apprentice Electrician — Armenia General Trading &amp; Contracting</h4>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Assembled and wired complex industrial control panels under strict safety standards, translating physical layouts into clean AutoCAD electrical schematics and Fusion 360 3D enclosure models.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Identity / Beyond the Bench Section -->
+  <section id="about" class="py-20 border-t border-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <span class="text-xs font-mono uppercase tracking-widest text-purple-400">The Human Behind the Code</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2 mb-5">Where Science Meets Color &amp; Sound</h2>
+          <p class="text-slate-300 leading-relaxed mb-4">
+            I didn’t get into robotics just to assemble brackets—I’m drawn to how physics, chemistry, and computation create rich sensory experiences. Whether I’m tuning HSV color thresholds for a machine vision pipeline, probing a noisy op-amp waveform, or sketching stylized digital art, I care deeply about how systems look, feel, and behave.
+          </p>
+          <p class="text-slate-400 leading-relaxed">
+            Outside of engineering, you’ll find me playing piano by ear and composing melodies, studying observational astronomy and mineral/element properties, or analyzing what makes colorful, non-realistic video games feel intuitive and alive.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+          <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-3.5">
+            <span class="text-xl">🎹</span>
+            <div>
+              <h3 class="font-semibold text-white text-sm">Piano by Ear &amp; Composition</h3>
+              <p class="text-xs text-slate-400 mt-1">Self-taught pianist with strong relative/perfect pitch recognition and original melodic composition.</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-3.5">
+            <span class="text-xl">🎨</span>
+            <div>
+              <h3 class="font-semibold text-white text-sm">Digital Art &amp; Stylized Game Design</h3>
+              <p class="text-xs text-slate-400 mt-1">Exploring expressive, colorful non-realistic visual aesthetics, color theory, and interactive mechanics.</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-3.5">
+            <span class="text-xl">🔭</span>
+            <div>
+              <h3 class="font-semibold text-white text-sm">Astronomy, Chemistry &amp; Mineralogy</h3>
+              <p class="text-xs text-slate-400 mt-1">Fascinated by planetary environments, element properties, and spectroscopy—directly inspiring my Mars dust and botany rigs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact" class="py-16 border-t border-slate-900 bg-slate-900/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Let’s build something meaningful.</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+            Open to full-time roles in Robotics, Computer Vision, Embedded Firmware, Simulation, or Creative Technology—eligible to work immediately in the UK (Graduate Visa), Kuwait/GCC, or remotely worldwide.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-300">
+            <span>📧 varoujarmoudjian2005@gmail.com</span>
+            <span>🇰🇼 Kuwait: +965 51134738</span>
+            <span>🇬🇧 UK: +44 7771 490474</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button id="footerCopyEmailBtn" class="px-5 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-all">
+            Copy Email Address
+          </button>
+          <a href="https://github.com/Vajoj" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm transition-all">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/varouj-armoudjian-6421922a9/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm transition-all">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center text-xs text-slate-500">
+        © 2026 Varouj Armoudjian • Built with clean code &amp; genuine curiosity.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl p-6 sm:p-8">
+      <button id="closeModalBtn" aria-label="Close Case Study" class="sticky top-0 float-right p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modalContent" class="clear-both">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 px-4 py-3 rounded-2xl bg-emerald-500 text-slate-950 font-semibold text-sm shadow-xl flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    // Structured portfolio data reflecting Varouj's authentic engineering projects
+    const PROJECTS = [
+      {
+        id: 'cv-vision',
+        categories: ['vision'],
+        badge: 'Computer Vision & Color Spaces',
+        badgeColor: 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30',
+        title: 'Color-Band Resistor Decoder & Dense Orchard Apple Counter',
+        metric: 'MAE 22.13 Apples • Perspective Warp + HSV + Watershed',
+        summary: 'Two classical machine-vision pipelines built without black-box shortcuts—using deliberate HSV color-space math, perspective alignment, morphological kernels, and Watershed segmentation.',
+        tags: ['Python', 'OpenCV', 'NumPy', 'HSV Segmentation', 'Watershed'],
+        visualDiagram: `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto">
+            <div class="text-cyan-400 mb-2">// Dual Vision Pipeline Architecture</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="text-amber-300 font-semibold mb-1">1. Resistor Decoder</div>
+                <div>BGR → HSV Saturation Check → Adaptive/Binary Mask → minAreaRect Warp → 10% Lead Crop → Morph Close/Open (3×3) → Band Sort → Ohms</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="text-emerald-300 font-semibold mb-1">2. MinneApple Counter</div>
+                <div>BGR → Dual Red + Yellow HSV Masks → Morph Open → Euclidean Distance Transform → Watershed Split → Circularity/Solidity Filter</div>
+              </div>
+            </div>
+          </div>
+        `,
+        problem: 'In real photos, shiny resistor leads and angled orientations trigger false color detections, while in sunlit orchards (MinneApple dataset), clusters of red and yellow apples touch and overlap behind leaf shadows.',
+        approach: [
+          'Resistor Alignment & Isolation: Used cv2.minAreaRect and corner-sorting perspective transforms to horizontally flatten angled resistors, cropping outer 10% margins so metallic leads never pollute band masks.',
+          'Morphological Band Refinement: Applied 3×3 closing and opening kernels on HSV masks, filtering candidates by aspect ratio (>1.2) and color confidence (>70%) before computing 4- and 5-band resistance values.',
+          'Separating Touching Apples: Combined dual wrap-around red and yellow HSV ranges with a Euclidean Distance Transform and Watershed segmentation to split clustered fruit into countable instances.'
+        ],
+        takeaway: 'Achieved MAE 22.13 / RMSE 26.43 on orchard scenes and high accuracy on well-lit resistors—while revealing where rule-based HSV thresholds hit their ceiling on mixed backgrounds and why verifying instance-ID mask annotations matters.'
+      },
+      {
+        id: 'stm32-signals',
+        categories: ['embedded'],
+        badge: 'Embedded Firmware & Signals',
+        badgeColor: 'text-amber-300 bg-amber-500/10 border-amber-500/30',
+        title: 'Bare-Metal STM32 Firmware, FPGA Logic & Bench Signal Verification',
+        metric: '240 ns Register Latency • I²C DMA • Tektronix & VirtualBench',
+        summary: 'Low-level ARM Cortex-M firmware in C, Quartus Prime VHDL digital logic, and analog/mixed-signal bench verification bridging SPICE simulations with real oscilloscope waveforms.',
+        tags: ['Embedded C', 'STM32F446RE', 'VHDL / Quartus', 'UART / I²C / DMA', 'Oscilloscopes'],
+        visualDiagram: `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">
+            <div class="text-amber-400 mb-2">// Measured GPIO Toggle Latency (Mixed-Signal Scope)</div>
+            <div class="space-y-2">
+              <div>
+                <div class="flex justify-between mb-1"><span>HAL_GPIO_WritePin()</span><span class="text-slate-400">1,642 ns</span></div>
+                <div class="w-full h-2 rounded-full bg-slate-900"><div class="h-2 rounded-full bg-slate-500 w-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>CMSIS Struct (GPIOA->ODR)</span><span class="text-amber-300">400 ns</span></div>
+                <div class="w-full h-2 rounded-full bg-slate-900"><div class="h-2 rounded-full bg-amber-400 w-1/4"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Direct Memory Pointer (0x40020014)</span><span class="text-cyan-300">240 ns (~6.8× faster)</span></div>
+                <div class="w-full h-2 rounded-full bg-slate-900"><div class="h-2 rounded-full bg-cyan-400 w-[15%]"></div></div>
+              </div>
+            </div>
+          </div>
+        `,
+        problem: 'High-level microcontroller abstractions introduce hidden latency and blocking delays that break deterministic timing when running parallel interrupts, sensor buses, and motor/LED PWM control.',
+        approach: [
+          'Register-Level Benchmarking: Measured button-to-LED latency on an STM32F446RE across HAL (1.64 µs), CMSIS (400 ns), and direct memory-mapped register access (240 ns).',
+          'Non-Blocking Interrupt Architecture: Replaced blocking while-loop delays with TIM2/TIM6 hardware timer interrupts, interrupt-driven UART bridges (115200 bps), I²C + DMA streaming from an LSM6DSO 6-axis IMU, and Quadrature Encoder (QEI) rollover tracking.',
+          'Simulation vs. Bench Reality: Built and probed RC/RL/RLC transients, Zener-regulated bridge rectifiers, discrete MOSFET/BJT gates, and 741 op-amp stages—diagnosing earth-ground probe inversions and zero-crossing distortion on Tektronix scopes.'
+        ],
+        takeaway: 'Probing physical circuits after simulating them in Multisim builds irreplaceable intuition for real-world noise, grounding references, and hardware-software timing boundaries.'
+      },
+      {
+        id: 'ros-slam-cnn',
+        categories: ['robotics', 'vision'],
+        badge: 'Autonomous Robotics & Deep Learning',
+        badgeColor: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30',
+        title: 'ROS Probabilistic Localization (EKF/PF) & 3-Digit Scene Reader',
+        metric: '3.15m → 0.49m Mean L2 Error • 98.95% Custom CNN Accuracy',
+        summary: 'End-to-end mobile robot state estimation in ROS/Gazebo fused with a multi-scale CNN sliding-window detector for reading 3-digit markers in cluttered indoor spaces.',
+        tags: ['ROS / Gazebo', 'EKF & Particle Filter', 'LIDAR Mapping', 'MATLAB', 'CNN + NMS'],
+        visualDiagram: `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">
+            <div class="text-emerald-400 mb-2">// Sensor Fusion & Detection Benchmarks</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+              <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-slate-400 text-[11px]">Dead Reckoning Drift</div>
+                <div class="text-rose-400 font-bold text-sm mt-0.5">3.154 m</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-slate-400 text-[11px]">EKF + ArUco Fusion</div>
+                <div class="text-emerald-400 font-bold text-sm mt-0.5">0.492 m</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 col-span-2 sm:col-span-1">
+                <div class="text-slate-400 text-[11px]">5-Layer CNN (14s train)</div>
+                <div class="text-cyan-400 font-bold text-sm mt-0.5">98.95% Acc</div>
+              </div>
+            </div>
+          </div>
+        `,
+        problem: 'Mobile robots accumulate severe rotational odometry drift over long runs, while reading handwritten room/asset numbers "in the wild" causes false positives on textured walls and patterned rugs.',
+        approach: [
+          'ROS Wall-Following & LIDAR Mapping: Programmed a proportional left-wall controller (Kp = 8.0) with safety overrides in Gazebo over a 420 s run, constructing a 0.1 m/cell log-odds occupancy grid from /scan data.',
+          'EKF & 200-Particle Monte Carlo Filter: Fused noisy velocity odometry with ArUco visual landmark range-bearing updates, cutting mean L2 trajectory error by 84% (from 3.154 m down to 0.492 m).',
+          'In-the-Wild 3-Digit CNN Extractor: Outperformed kNN + Hu Moments (73.6%) with a custom CNN (98.95%), adding a dedicated "Background" rejection class, Non-Maximum Suppression (NMS), and row-alignment sorting to reconstruct 3-digit sequences.'
+        ],
+        takeaway: 'Seeing the EKF snap a drifting trajectory back onto ground truth upon sighting an ArUco marker put into perspective how hard robotic spatial awareness is compared to human proprioception.'
+      },
+      {
+        id: 'mars-dust',
+        categories: ['robotics'],
+        badge: 'Space Systems & Trade-Off Analysis',
+        badgeColor: 'text-purple-300 bg-purple-500/10 border-purple-500/30',
+        title: 'Planetary Solar Array Dust Mitigation: Coatings vs. Actuators',
+        metric: '~315 mW → 0 mW Dust Loss Curve • Systems Engineering Study',
+        summary: 'Feasibility and trade-off study comparing lightweight mechanical wiper arms against electrodynamic dust-repelling coatings for Mars exploration vehicles.',
+        tags: ['Space Robotics', 'Systems Engineering', 'Martian Regolith', 'Power/Mass Budgets'],
+        visualDiagram: `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">
+            <div class="text-purple-400 mb-2">// Trade-Off Matrix: Martian Solar Array Cleaning</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-slate-200 font-semibold">Mechanical Wiper / Arm</div>
+                <div class="text-slate-400 mt-1">+ Proven terrestrial desert analog<br/>- Adds actuator mass, joints &amp; abrasion risk</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-purple-300 font-semibold">Electrodynamic / Electrostatic Coating</div>
+                <div class="text-slate-400 mt-1">+ Zero moving parts, low mass<br/>- Requires optical transmittance validation</div>
+              </div>
+            </div>
+          </div>
+        `,
+        problem: 'Fine, iron-rich electrostatic Martian dust adheres tenaciously to solar panels—empirical curves show just ~55 g of regolith accumulation can collapse solar power output from ~315 mW to near zero.',
+        approach: [
+          'Environmental Scaling: Used terrestrial desert PV cleaning robots as a baseline and modeled what shifts under Martian gravity (~0.38g), thin atmosphere, and electrostatic dust adhesion.',
+          'Cross-Disciplinary Comparison: Evaluated lightweight mechanical manipulator concepts against active electrodynamic dust shields (Kawamoto, 2025) across mass penalty, power draw, and optical light transmission.'
+        ],
+        takeaway: 'Taught me an essential systems-engineering lesson: don’t force a mechanical robotic arm just because you’re a robotics engineer when materials science or hybrid electrodynamic coatings better serve mission mass/power budgets.'
+      },
+      {
+        id: 'botanist-rig',
+        categories: ['vision', 'embedded', 'robotics'],
+        badge: 'Active Personal R&D • In Progress',
+        badgeColor: 'text-teal-300 bg-teal-500/10 border-teal-500/30',
+        title: 'Autonomous Indoor Horticulture & Multi-Modal Plant Health Rig',
+        metric: 'RS485 Modbus RTU + SQLite + Deterministic CV Pipeline',
+        summary: 'Self-initiated indoor robotics & computer vision testbed pairing raw 7-in-1 soil chemistry telemetry and multi-spectral light sensing with fixed-exposure plant morphology tracking.',
+        tags: ['Python', 'SQLite', 'RS485 Modbus', 'OpenCV / picamera2', 'Soil Chemistry'],
+        visualDiagram: `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">
+            <div class="text-teal-400 mb-2">// Closed-Loop Botanical Data &amp; Vision Schema</div>
+            <div>[RS485 7-in-1 Probe: N, P, K, pH, EC, VWC, Temp] ──┐</div>
+            <div>[I²C Spectral AS7341 + SHT45 Microclimate] ────────┼─▶ SQLite (botanist.db) ◀── CSV BBCH Targets</div>
+            <div>[Fixed-Gain Camera + ColorChecker Reference] ────┘         └─▶ Leaf HSV / Canopy &amp; Root Segmentation</div>
+          </div>
+        `,
+        problem: 'Consumer plant gadgets lock sensor data in closed apps and use auto-exposure cameras—making reliable visual tracking of leaf chlorosis, canopy area, and growth stages impossible across weeks.',
+        approach: [
+          'Botanical Ground-Truth Database: Designed a relational SQLite schema (botanist.db) linking stage-by-stage BBCH target profiles (for single-cultivar crops like Brassica rapa "Market Express") with time-series sensor and image logs.',
+          'Raw Industrial Bus Polling: Architected around unencrypted RS485 Modbus RTU holding-register reads (N, P, K, pH, EC, moisture, temp) and I²C spectral channels to cross-validate leaf color changes against real soil chemistry.',
+          'Deterministic Vision Capture: Locked camera analogue gain, exposure time, and white balance alongside an in-frame color reference card for repeatable HSV/LAB segmentation.'
+        ],
+        takeaway: 'Built completely outside coursework to combine chemistry, embedded serial protocols, database design, and custom computer vision in a practical indoor growing environment.'
+      }
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    const modal = document.getElementById('projectModal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.categories.includes(filter));
+
+      grid.innerHTML = filtered.map(project => `
+        <article data-id="${project.id}" class="project-card cursor-pointer group rounded-3xl bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/40 p-6 sm:p-7 transition-all flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono border ${project.badgeColor}">
+                ${project.badge}
+              </span>
+              <span class="text-xs font-mono text-slate-400 group-hover:text-cyan-300 transition-colors">
+                Read Case Study →
+              </span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+              ${project.title}
+            </h3>
+
+            <div class="text-xs font-mono text-slate-300 bg-slate-950/80 border border-slate-800/80 rounded-xl px-3 py-2 mb-4">
+              ${project.metric}
+            </div>
+
+            <p class="text-sm text-slate-400 leading-relaxed mb-5">
+              ${project.summary}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/80">
+            ${project.tags.map(tag => `
+              <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-300 font-mono text-[11px] border border-slate-800">
+                ${tag}
+              </span>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      // Attach click listeners to cards
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => openProjectModal(card.dataset.id));
+      });
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+
+      modalContent.innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-mono border ${p.badgeColor} mb-3">
+          ${p.badge}
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">${p.title}</h2>
+        <p class="text-xs font-mono text-cyan-300 mb-6">${p.metric}</p>
+
+        ${p.visualDiagram}
+
+        <div class="mt-6 space-y-5 text-sm sm:text-base">
+          <div>
+            <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">The Problem &amp; Constraint</h3>
+            <p class="text-slate-200 leading-relaxed">${p.problem}</p>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Engineering Implementation</h3>
+            <ul class="space-y-2.5 text-slate-300">
+              ${p.approach.map(step => `
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span class="leading-relaxed">${step}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-cyan-500/5 border border-cyan-500/20">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-300 mb-1">Key Result &amp; Honest Takeaway</h3>
+            <p class="text-slate-200 text-sm leading-relaxed">${p.takeaway}</p>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Category filter interactions
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-cyan-500', 'text-slate-950');
+          b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+        });
+        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+        btn.classList.add('bg-cyan-500', 'text-slate-950');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Clipboard copy with fallback (no alert())
+    function copyEmail() {
+      const email = 'varoujarmoudjian2005@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = 'Copied varoujarmoudjian2005@gmail.com';
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    document.getElementById('heroCopyEmailBtn').addEventListener('click', copyEmail);
+    document.getElementById('footerCopyEmailBtn').addEventListener('click', copyEmail);
+
+    // Initial render
+    renderProjects('all');
+  </script>
+</body>
+</html>
