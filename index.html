@@ -1,956 +1,1215 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Varouj Armoudjian | Robotics, Embedded Systems & Digital Art</title>
-  <!-- Load Tailwind CSS -->
+  <title>Varouj Armoudjian — Robotics, Automation & Digital Art</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Space Grotesk, Plus Jakarta Sans & IBM Plex Mono -->
+  <!-- Google Fonts: Bricolage Grotesque, DM Sans, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            display: ['Space Grotesk', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
             mono: ['IBM Plex Mono', 'monospace'],
           },
           colors: {
-            canvas: '#121316',
-            panel: '#191B20',
-            panelHover: '#20232A',
-            line: '#2A2E37',
-            leaf: '#40916C',
-            leafLight: '#52B788',
-            warmGold: '#E9A05B',
-            coral: '#E07A5F',
-            cream: '#F4F3EF',
+            paper: '#F6F3EC',
+            surface: '#FCFBF8',
+            ink: '#1E2421',
+            muted: '#525C56',
+            rule: '#CFCAC0',
+            leaf: '#2D6A4F',
+            leafHover: '#214F3B',
+            sage: '#E7EFEA',
+            clay: '#B85C38',
+            clayHover: '#964829',
+            clayTint: '#F6EAE4',
           }
         }
       }
     };
   </script>
+  <style>
+    /* Warm drafting-sheet background with subtle radial dot-grid */
+    body {
+      background-color: #F6F3EC;
+      background-image: radial-gradient(rgba(30, 36, 33, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1E2421;
+    }
+
+    /* Crisp keyboard focus outline */
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #2D6A4F;
+      outline-offset: 2px;
+    }
+
+    /* Subtle hover lift for art frames */
+    .art-frame {
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .art-frame:hover {
+      border-color: #1E2421;
+      transform: translateY(-2px);
+    }
+  </style>
 </head>
-<body class="bg-canvas text-cream font-sans antialiased selection:bg-leaf/40 selection:text-white overflow-x-hidden">
+<body class="font-sans antialiased overflow-x-hidden selection:bg-sage selection:text-ink">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-canvas/90 border-b border-line">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand / Name -->
-      <a href="#top" id="brandHomeLink" class="flex items-center gap-2.5 group shrink-0">
-        <span id="brandDot" class="w-3 h-3 rounded-sm rotate-45 bg-leafLight group-hover:rotate-90 transition-all duration-300"></span>
-        <span class="font-display font-bold tracking-tight text-cream text-base sm:text-lg">Varouj Armoudjian</span>
-      </a>
+  <!-- Main Asymmetric Editorial Container -->
+  <div class="max-w-[1240px] mx-auto min-h-screen lg:grid lg:grid-cols-[300px_1fr] bg-paper/75 border-x border-rule/60">
 
-      <!-- Top-Level Portfolio Mode Toggle -->
-      <div role="tablist" aria-label="Portfolio Section Switcher" class="inline-flex items-center p-1 rounded-xl bg-panel border border-line">
-        <button
-          id="tabBtnEngineering"
-          role="tab"
-          aria-selected="true"
-          data-view="engineering"
-          class="view-toggle-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-leafLight text-canvas">
-          Engineering
-        </button>
-        <button
-          id="tabBtnArt"
-          role="tab"
-          aria-selected="false"
-          data-view="art"
-          class="view-toggle-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-cream">
-          Digital Art
-        </button>
-      </div>
+    <!-- ================================================================= -->
+    <!-- MOBILE / TABLET HEADER (< lg)                                     -->
+    <!-- ================================================================= -->
+    <header class="lg:hidden sticky top-0 z-40 bg-surface border-b border-rule px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Interactive Robot Face SVG (Mobile) -->
+          <button
+            type="button"
+            id="robotBadgeMobile"
+            aria-label="Cycle robot mood expression"
+            class="robot-face-btn shrink-0 w-9 h-7 bg-leaf border border-ink rounded-[2px] flex items-center justify-center cursor-pointer hover:bg-leafHover transition-colors">
+            <!-- Populated by JS -->
+          </button>
+          <a href="#overview" class="font-display font-bold text-ink text-base tracking-tight truncate">
+            Varouj Armoudjian
+          </a>
+        </div>
 
-      <!-- Desktop Contextual Navigation (Fixed: artNavLinks starts strictly hidden) -->
-      <nav id="engNavLinks" class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-300">
-        <a href="#projects" class="hover:text-leafLight transition-colors">Projects</a>
-        <a href="#skills" class="hover:text-leafLight transition-colors">Stack &amp; Experience</a>
-        <a href="#about" class="hover:text-leafLight transition-colors">Beyond the Bench</a>
-        <a href="#contact" class="px-4 py-2 rounded-lg bg-leaf/20 text-leafLight border border-leaf/40 hover:bg-leaf/30 transition-all">Contact</a>
-      </nav>
-
-      <nav id="artNavLinks" class="hidden items-center gap-6 text-sm font-medium text-zinc-300">
-        <a href="#art-gallery" class="hover:text-warmGold transition-colors">Gallery</a>
-        <a href="#contact" class="px-4 py-2 rounded-lg bg-warmGold/15 text-warmGold border border-warmGold/40 hover:bg-warmGold/25 transition-all">Contact</a>
-      </nav>
-
-      <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" aria-label="Open Navigation" class="lg:hidden p-2 rounded-lg bg-panel border border-line text-zinc-300 hover:text-cream">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-line bg-canvas px-4 py-4 space-y-2">
-      <div id="mobileEngLinks" class="space-y-1">
-        <a href="#projects" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-panel">Engineering Projects</a>
-        <a href="#skills" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-panel">Stack &amp; Experience</a>
-        <a href="#about" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-panel">Beyond the Bench</a>
-        <a href="#contact" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-leafLight bg-leaf/15">Contact</a>
-      </div>
-      <div id="mobileArtLinks" class="hidden space-y-1">
-        <a href="#art-gallery" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-panel">Artwork Gallery</a>
-        <a href="#contact" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-warmGold bg-warmGold/15">Contact</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 1: ENGINEERING PORTFOLIO (DEFAULT)                               -->
-  <!-- ===================================================================== -->
-  <main id="engineeringView">
-    <!-- Hero Section -->
-    <section id="top" class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <!-- Status Badge -->
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-md bg-panel border border-line text-xs font-mono text-zinc-300 mb-6">
-            <span class="w-2 h-2 rounded-full bg-leafLight"></span>
-            <span>First-Class BEng (Hons) Robotics</span>
-            <span class="text-zinc-600">/</span>
-            <span class="text-leafLight">UK Graduate Visa &amp; Kuwait/GCC</span>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-cream leading-[1.08] mb-6">
-            Building systems that <span class="text-leafLight">perceive</span>, <span class="text-warmGold">measure</span>, and <span class="text-coral">interact</span> with the physical world.
-          </h1>
-
-          <p class="text-base sm:text-lg text-zinc-300 leading-relaxed mb-8">
-            Robotics Engineering graduate comfortable across both ends of the stack: register-level embedded C, FPGAs, oscilloscope debugging, and industrial motor control panels on one side—and computer vision, ROS localization, and interactive systems on the other.
-          </p>
-
-          <!-- Primary Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#projects" class="px-6 py-3 rounded-lg bg-leafLight hover:bg-leaf text-canvas hover:text-white font-semibold text-sm transition-all">
-              View Case Studies
-            </a>
-            <a href="https://github.com/Vajoj" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-panel hover:bg-panelHover text-cream border border-line font-medium text-sm transition-all inline-flex items-center gap-2">
-              <svg class="w-4 h-4 text-leafLight" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-              </svg>
-              <span>GitHub (@Vajoj)</span>
-            </a>
-            <a href="https://www.linkedin.com/in/varouj-armoudjian-6421922a9/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-panel hover:bg-panelHover text-cream border border-line font-medium text-sm transition-all inline-flex items-center gap-2">
-              <span>LinkedIn</span>
-              <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </a>
-            <button id="heroCopyEmailBtn" class="px-4 py-3 rounded-lg bg-panel hover:bg-panelHover text-zinc-300 border border-line font-mono text-xs sm:text-sm transition-all">
-              Copy Email
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Mode Toggle (Mobile) -->
+          <div role="tablist" aria-label="Portfolio mode" class="flex border border-ink rounded-[2px] overflow-hidden bg-surface font-mono text-[11px]">
+            <button
+              type="button"
+              id="tabEngMobile"
+              role="tab"
+              aria-selected="true"
+              class="px-2.5 py-1 bg-leaf text-white font-medium transition-colors">
+              Eng
+            </button>
+            <button
+              type="button"
+              id="tabArtMobile"
+              role="tab"
+              aria-selected="false"
+              class="px-2.5 py-1 bg-surface text-ink hover:bg-clayTint transition-colors">
+              Art
             </button>
           </div>
-        </div>
-
-        <!-- Engineering Highlights Strip -->
-        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="p-4 sm:p-5 rounded-xl bg-panel border border-line border-t-2 border-t-leafLight">
-            <div class="text-[11px] font-mono text-leafLight mb-1">EDUCATION</div>
-            <div class="font-display text-lg sm:text-xl font-bold text-cream">First-Class BEng</div>
-            <div class="text-xs text-zinc-400 mt-0.5">Robotics (Hons) • UWE Bristol</div>
-          </div>
-          <div class="p-4 sm:p-5 rounded-xl bg-panel border border-line border-t-2 border-t-warmGold">
-            <div class="text-[11px] font-mono text-warmGold mb-1">EMBEDDED &amp; SIGNALS</div>
-            <div class="font-display text-lg sm:text-xl font-bold text-cream">240 ns Register I/O</div>
-            <div class="text-xs text-zinc-400 mt-0.5">STM32 C, VHDL/FPGA, Tektronix</div>
-          </div>
-          <div class="p-4 sm:p-5 rounded-xl bg-panel border border-line border-t-2 border-t-coral">
-            <div class="text-[11px] font-mono text-coral mb-1">VISION &amp; SLAM</div>
-            <div class="font-display text-lg sm:text-xl font-bold text-cream">0.49m EKF Error</div>
-            <div class="text-xs text-zinc-400 mt-0.5">OpenCV, CNNs, ROS, LIDAR</div>
-          </div>
-          <div class="p-4 sm:p-5 rounded-xl bg-panel border border-line border-t-2 border-t-sky-400">
-            <div class="text-[11px] font-mono text-sky-400 mb-1">CURRENT ROLE</div>
-            <div class="font-display text-lg sm:text-xl font-bold text-cream">Control Panels</div>
-            <div class="text-xs text-zinc-400 mt-0.5">Al Fajr Al Jadid • QElectroTech</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-widest text-leafLight">Selected Work</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-1.5">Projects &amp; Case Studies</h2>
-            <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
-              Click any card for the full engineering breakdown, architecture, and lessons learned.
-            </p>
-          </div>
-
-          <!-- Category Filter Buttons -->
-          <div id="filterBar" class="flex flex-wrap gap-2">
-            <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold bg-leafLight text-canvas transition-all">All (5)</button>
-            <button data-filter="vision" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-panel text-zinc-300 border border-line hover:border-zinc-500 transition-all">Computer Vision</button>
-            <button data-filter="embedded" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-panel text-zinc-300 border border-line hover:border-zinc-500 transition-all">Embedded &amp; Signals</button>
-            <button data-filter="robotics" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-panel text-zinc-300 border border-line hover:border-zinc-500 transition-all">Robotics &amp; Systems</button>
-          </div>
-        </div>
-
-        <!-- Project Cards Grid -->
-        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Injected by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Stack & Experience Section -->
-    <section id="skills" class="py-20 border-t border-line bg-panel/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12">
-          <span class="text-xs font-mono uppercase tracking-widest text-warmGold">Capabilities &amp; Background</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-1.5">Technical Stack &amp; Experience</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-          <!-- Skill Pillar 1 -->
-          <div class="p-6 rounded-xl bg-panel border border-line">
-            <h3 class="font-display text-lg font-bold text-leafLight mb-2">Computer Vision &amp; AI</h3>
-            <p class="text-sm text-zinc-400 mb-4 leading-relaxed">
-              Deterministic color-space segmentation, morphological filtering, Watershed instance splitting, and lightweight CNNs.
-            </p>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-              <span class="px-2.5 py-1 rounded bg-canvas text-leafLight border border-line">Python</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-leafLight border border-line">OpenCV</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">NumPy</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">CNNs / YOLOv8</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">HSV / LAB</span>
-            </div>
-          </div>
-
-          <!-- Skill Pillar 2 -->
-          <div class="p-6 rounded-xl bg-panel border border-line">
-            <h3 class="font-display text-lg font-bold text-warmGold mb-2">Embedded, FPGA &amp; Controls</h3>
-            <p class="text-sm text-zinc-400 mb-4 leading-relaxed">
-              Register-level ARM firmware, hardware timers, serial buses, industrial motor starters, and physical bench probing.
-            </p>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-              <span class="px-2.5 py-1 rounded bg-canvas text-warmGold border border-line">Embedded C</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-warmGold border border-line">VHDL / Quartus</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">UART / I²C / RS485</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">QElectroTech</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">DOL / Star-Delta / HOA</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">Oscilloscopes</span>
-            </div>
-          </div>
-
-          <!-- Skill Pillar 3 -->
-          <div class="p-6 rounded-xl bg-panel border border-line">
-            <h3 class="font-display text-lg font-bold text-coral mb-2">Robotics, Simulation &amp; CAD</h3>
-            <p class="text-sm text-zinc-400 mb-4 leading-relaxed">
-              Probabilistic state estimation, LIDAR occupancy mapping, 3D mechanical modeling, and live VR hardware troubleshooting.
-            </p>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-              <span class="px-2.5 py-1 rounded bg-canvas text-coral border border-line">ROS / Gazebo</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-coral border border-line">MATLAB</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">EKF / Particle Filter</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">Fusion 360 / SolidWorks</span>
-              <span class="px-2.5 py-1 rounded bg-canvas text-zinc-300 border border-line">AutoCAD</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Experience Timeline -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="p-6 rounded-xl bg-canvas border border-line border-l-4 border-l-leafLight">
-            <div class="text-xs font-mono text-leafLight mb-2">DEC 2026 – PRESENT • KUWAIT</div>
-            <h4 class="font-display text-lg font-bold text-cream">Electrical Engineering Intern</h4>
-            <div class="text-xs text-zinc-400 mb-2">Al Fajr Al Jadid</div>
-            <p class="text-sm text-zinc-300 leading-relaxed">
-              Assemble and wire industrial motor starter control panels (DOL, Star-Delta, and HOA with fire alarm override integration). Draft and review IEC-standard schematics and BOMs in QElectroTech.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-canvas border border-line border-l-4 border-l-sky-400">
-            <div class="text-xs font-mono text-sky-400 mb-2">SEP 2024 – DEC 2026 • PORTISHEAD, UK</div>
-            <h4 class="font-display text-lg font-bold text-cream">Event Host &amp; VR Operator</h4>
-            <div class="text-xs text-zinc-400 mb-2">Active Reality</div>
-            <p class="text-sm text-zinc-300 leading-relaxed">
-              Operated Vex Play software and performed real-time VR hardware, tracking, and network troubleshooting under live customer pressure, earning 20+ positive reviews.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-canvas border border-line border-l-4 border-l-warmGold">
-            <div class="text-xs font-mono text-warmGold mb-2">JUN 2023 – AUG 2024 • KUWAIT</div>
-            <h4 class="font-display text-lg font-bold text-cream">Apprentice Electrician</h4>
-            <div class="text-xs text-zinc-400 mb-2">Armenia General Trading &amp; Contracting</div>
-            <p class="text-sm text-zinc-300 leading-relaxed">
-              Assembled and wired complex circuit boxes under strict safety standards, using AutoCAD for electrical schematics and Fusion 360 for 3D enclosure modelling.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Beyond the Bench Section -->
-    <section id="about" class="py-20 border-t border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7">
-            <span class="text-xs font-mono uppercase tracking-widest text-coral">Beyond the Bench</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-1.5 mb-5">Where Science Meets Color &amp; Sound</h2>
-            <p class="text-zinc-300 leading-relaxed mb-4">
-              I got into robotics because I like understanding how physics, chemistry, and computation shape what we see and interact with—whether I’m tuning HSV thresholds for machine vision, probing an op-amp waveform, or painting light and surface materials.
-            </p>
-            <p class="text-zinc-400 leading-relaxed mb-6">
-              Outside of engineering, I play piano by ear and compose tracks, study observational astronomy and mineralogy, and build stylized 2D game experiments.
-            </p>
-            <button data-switch-art class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-warmGold/15 hover:bg-warmGold/25 text-warmGold border border-warmGold/40 text-xs font-mono transition-all">
-              <span>Open Digital Art Gallery (6 Pieces)</span>
-              <span>→</span>
-            </button>
-          </div>
-
-          <div class="lg:col-span-5 space-y-3.5">
-            <div class="p-4 rounded-xl bg-panel border border-line flex items-start gap-3.5">
-              <span class="text-xl">🎨</span>
-              <div>
-                <h3 class="font-display font-bold text-cream text-sm">Digital Art &amp; Material Shading</h3>
-                <p class="text-xs text-zinc-400 mt-1">Studying light behavior, reflections, and expressive color palettes.</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-panel border border-line flex items-start gap-3.5">
-              <span class="text-xl">🎹</span>
-              <div>
-                <h3 class="font-display font-bold text-cream text-sm">Piano by Ear &amp; Composition</h3>
-                <p class="text-xs text-zinc-400 mt-1">Self-taught pianist with ear-based pitch recognition and original compositions.</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-panel border border-line flex items-start gap-3.5">
-              <span class="text-xl">🔭</span>
-              <div>
-                <h3 class="font-display font-bold text-cream text-sm">Astronomy, Chemistry &amp; Mineralogy</h3>
-                <p class="text-xs text-zinc-400 mt-1">Crystal growth, planetary environments, and spectroscopy.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 2: DIGITAL ART GALLERY (SEPARATE TOP-LEVEL TAB)                  -->
-  <!-- ===================================================================== -->
-  <main id="artView" class="hidden">
-    <!-- Art Hero Section -->
-    <section class="py-14 sm:py-20 border-b border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-panel border border-warmGold/30 text-xs font-mono text-warmGold mb-5">
-            <span>Digital Art &amp; Sketchbook</span>
-          </div>
-          <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-cream leading-[1.1] mb-4">
-            Gallery
-          </h1>
-          <p class="text-base text-zinc-400 leading-relaxed">
-            Selected material studies, botanical illustrations, and pencil sketches. Click any piece to view it full-size.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Art Gallery Grid -->
-    <section id="art-gallery" class="py-16 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div id="artGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated dynamically -->
-        </div>
-
-        <div class="mt-12 text-center">
-          <button data-switch-eng class="text-xs font-mono text-leafLight hover:text-cream transition-colors underline underline-offset-4">
-            ← Back to Engineering Portfolio
+          <!-- Hamburger -->
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="p-1.5 border border-rule rounded-[2px] bg-surface text-ink hover:border-ink">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
           </button>
         </div>
       </div>
-    </section>
-  </main>
 
-  <!-- Shared Contact Footer -->
-  <footer id="contact" class="py-14 border-t border-line bg-panel/40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="p-8 sm:p-10 rounded-2xl bg-panel border border-line flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <!-- Collapsible Mobile Menu Drawer -->
+      <div id="mobileMenu" class="hidden mt-3 pt-3 border-t border-rule text-sm">
+        <nav id="mobileEngLinks" class="flex flex-col space-y-1">
+          <a href="#overview" class="px-2 py-1.5 text-ink hover:bg-sage rounded-[2px]">Overview</a>
+          <a href="#projects" class="px-2 py-1.5 text-ink hover:bg-sage rounded-[2px]">Selected Work</a>
+          <a href="#experience" class="px-2 py-1.5 text-ink hover:bg-sage rounded-[2px]">Experience &amp; Stack</a>
+          <a href="#contact" class="px-2 py-1.5 text-leaf font-medium hover:bg-sage rounded-[2px]">Availability &amp; Contact</a>
+        </nav>
+        <!-- Strictly hidden on initial load (NO flex/block alongside hidden) -->
+        <nav id="mobileArtLinks" class="hidden flex-col space-y-1">
+          <a href="#art-gallery" class="px-2 py-1.5 text-ink hover:bg-clayTint rounded-[2px]">Gallery</a>
+          <a href="#art-contact" class="px-2 py-1.5 text-clay font-medium hover:bg-clayTint rounded-[2px]">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- LEFT STICKY SIDEBAR (>= lg)                                       -->
+    <!-- ================================================================= -->
+    <aside class="hidden lg:flex lg:flex-col lg:justify-between lg:sticky lg:top-0 lg:h-screen bg-surface border-r border-rule px-6 py-7 overflow-y-auto">
+      <div class="space-y-6">
+        <!-- Identity + Interactive Minimalist Robot Face -->
         <div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-cream">Get in touch</h2>
-          <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">
-            Open to graduate or junior roles in Robotics, Embedded Firmware, Computer Vision, or Controls—eligible to work in Kuwait/GCC, the UK (Graduate Visa), or remotely.
-          </p>
-          <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-zinc-300">
-            <span>varoujarmoudjian2005@gmail.com</span>
-            <span>Kuwait: +965 51134738</span>
-            <span>UK: +44 7771 490474</span>
+          <div class="flex items-start gap-3">
+            <div class="shrink-0">
+              <button
+                type="button"
+                id="robotBadgeDesktop"
+                aria-label="Cycle robot mood expression"
+                title="Click to cycle robot expression"
+                class="robot-face-btn w-12 h-9 bg-leaf border border-ink rounded-[2px] flex items-center justify-center cursor-pointer hover:bg-leafHover transition-colors">
+                <!-- Populated by JS -->
+              </button>
+              <div id="robotStateCaption" class="font-mono text-[10px] text-muted mt-1 text-center">
+                state: calm
+              </div>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-xl leading-[1.1] tracking-tight text-ink">
+                Varouj<br />Armoudjian
+              </h2>
+            </div>
           </div>
+          <p class="text-xs text-muted leading-relaxed mt-3">
+            Robotics graduate — automation, green energy &amp; approachable machines.
+          </p>
         </div>
 
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <button id="footerCopyEmailBtn" class="px-5 py-3 rounded-lg bg-leafLight hover:bg-leaf text-canvas hover:text-white font-semibold text-sm transition-all">
-            Copy Email
+        <!-- Mode Toggle (Sharp Editorial Border) -->
+        <div role="tablist" aria-label="Portfolio mode switcher" class="grid grid-cols-2 border border-ink rounded-[2px] overflow-hidden font-mono text-xs">
+          <button
+            type="button"
+            id="tabEngDesktop"
+            role="tab"
+            aria-selected="true"
+            class="py-2 px-2 bg-leaf text-white font-semibold transition-colors">
+            Engineering
           </button>
-          <a href="https://github.com/Vajoj" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-canvas hover:bg-panelHover border border-line text-cream font-medium text-sm transition-all">
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/varouj-armoudjian-6421922a9/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-canvas hover:bg-panelHover border border-line text-cream font-medium text-sm transition-all">
-            LinkedIn
-          </a>
+          <button
+            type="button"
+            id="tabArtDesktop"
+            role="tab"
+            aria-selected="false"
+            class="py-2 px-2 bg-surface text-ink hover:bg-clayTint font-medium transition-colors border-l border-ink">
+            Digital Art
+          </button>
+        </div>
+
+        <!-- Contextual Sidebar Navigation -->
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-2 pb-1 border-b border-rule">
+            Index
+          </div>
+          <nav id="engNavLinks" class="flex flex-col space-y-1 text-sm">
+            <a href="#overview" class="py-1.5 px-2 rounded-[2px] text-ink hover:bg-sage hover:text-leaf transition-colors">Overview</a>
+            <a href="#projects" class="py-1.5 px-2 rounded-[2px] text-ink hover:bg-sage hover:text-leaf transition-colors">Selected Work</a>
+            <a href="#experience" class="py-1.5 px-2 rounded-[2px] text-ink hover:bg-sage hover:text-leaf transition-colors">Experience &amp; Stack</a>
+            <a href="#contact" class="py-1.5 px-2 rounded-[2px] text-ink hover:bg-sage hover:text-leaf transition-colors">Availability &amp; Contact</a>
+          </nav>
+
+          <!-- Strictly hidden on load (no lg:flex alongside hidden) -->
+          <nav id="artNavLinks" class="hidden flex-col space-y-1 text-sm">
+            <a href="#art-gallery" class="py-1.5 px-2 rounded-[2px] text-ink hover:bg-clayTint hover:text-clay transition-colors">Gallery</a>
+            <a href="#art-contact" class="py-1.5 px-2 rounded-[2px] text-ink hover:bg-clayTint hover:text-clay transition-colors">Contact</a>
+          </nav>
+        </div>
+
+        <!-- Plain Border-Ruled Availability & Location Block (No pulsing dots, no pills) -->
+        <div class="border border-rule bg-paper/80 rounded-[2px] divide-y divide-rule text-xs">
+          <div class="px-3 py-2">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">Base</span>
+            <span class="text-ink font-medium">Kuwait (Al Fajr Al Jadid intern)</span>
+          </div>
+          <div class="px-3 py-2">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">Setup</span>
+            <span class="text-ink">Remote-first · open to hybrid/on-site</span>
+          </div>
+          <div class="px-3 py-2">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">Work auth</span>
+            <span class="text-ink">UK Graduate Visa · open to international sponsorship</span>
+          </div>
         </div>
       </div>
 
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-zinc-500">
+      <!-- Sidebar Footer Links & Timestamp -->
+      <div class="pt-5 mt-6 border-t border-rule space-y-3">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+          <a href="https://github.com/Vajoj" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-leaf underline underline-offset-4">GitHub</a>
+          <span class="text-rule">/</span>
+          <a href="https://www.linkedin.com/in/varouj-armoudjian-6421922a9/" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-leaf underline underline-offset-4">LinkedIn</a>
+        </div>
+        <button
+          type="button"
+          id="copyEmailSidebarBtn"
+          class="w-full py-2 px-3 bg-surface border border-ink rounded-[2px] font-mono text-xs text-ink hover:bg-sage transition-colors text-left flex items-center justify-between">
+          <span>Copy email</span>
+          <span class="text-[10px] text-muted">→</span>
+        </button>
+        <div class="font-mono text-[10px] text-muted leading-relaxed pt-1">
+          © 2026 Varouj Armoudjian<br />
+          Last updated: December 24, 2026
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================================================================= -->
+    <!-- RIGHT MAIN EDITORIAL CONTENT COLUMN                               -->
+    <!-- ================================================================= -->
+    <div class="min-w-0 px-5 sm:px-8 lg:px-12 py-8 sm:py-12">
+
+      <!-- =============================================================== -->
+      <!-- VIEW 1: ENGINEERING (DEFAULT VISIBLE)                           -->
+      <!-- =============================================================== -->
+      <main id="engineeringView" class="space-y-16">
+
+        <!-- SHEET 01 / OVERVIEW -->
+        <section id="overview" class="space-y-6 pb-12 border-b border-rule">
+          <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-leaf font-semibold">
+            SHEET 01 / OVERVIEW
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight text-ink max-w-3xl">
+            Designing approachable robots for cleaner spaces, green energy, and living things.
+          </h1>
+
+          <div class="space-y-4 text-[15px] leading-[1.68] text-ink/90 max-w-2xl">
+            <p>
+              I am drawn to automation, green energy, and making everyday human environments more pleasant—from recycling separation and chemical manufacturing processes to cleaning systems and gentle domestic robotics.
+            </p>
+            <p>
+              A big priority for me is building technology that non-experts can understand and feel comfortable around—like a planned indoor horticultural robot using minimalist, non-human facial expressions and clear color cues instead of intimidating menus.
+            </p>
+            <p>
+              I take inspiration from all plants and animals—including overlooked and unsightly species often left out of shiny tech demos—both for bio-inspired design and for caring for living things and their habitats.
+            </p>
+            <p>
+              Growing up on systems-building games like <em>Factorio</em> and <em>Oxygen Not Included</em> built a lasting fascination for chemical reactions, gas and fluid loops, smart homes, and closing feedback loops. I am comfortable working independently from first principles on open-ended, unfamiliar problems, while contributing reliably to cross-disciplinary engineering teams.
+            </p>
+          </div>
+
+          <!-- Focus Areas Ledger (2x2 crisp hairline-ruled cells, zero icons/glow) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 border border-rule bg-surface rounded-[2px] divide-y md:divide-y-0 divide-rule mt-8">
+            <div class="p-5 md:border-r md:border-b border-rule">
+              <div class="font-mono text-[11px] text-leaf font-semibold mb-1.5">01 · CLEANER ENVIRONMENTS &amp; GREEN ENERGY</div>
+              <p class="text-sm text-muted leading-relaxed">
+                Recycling sorting concepts, solar dust mitigation, and practical automation for lower-waste processes.
+              </p>
+            </div>
+            <div class="p-5 md:border-b border-rule">
+              <div class="font-mono text-[11px] text-leaf font-semibold mb-1.5">02 · ALL FLORA &amp; FAUNA</div>
+              <p class="text-sm text-muted leading-relaxed">
+                Drawing structural and sensory inspiration from all plants and animals—including unsightly or overlooked ones—and designing tools to care for them.
+              </p>
+            </div>
+            <div class="p-5 md:border-r border-rule">
+              <div class="font-mono text-[11px] text-leaf font-semibold mb-1.5">03 · NON-EXPERT INTERACTION</div>
+              <p class="text-sm text-muted leading-relaxed">
+                Calm, minimalist non-human robot expressions, color signals, and physical feedback anyone can read immediately.
+              </p>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[11px] text-leaf font-semibold mb-1.5">04 · CLOSED-LOOP SYSTEMS</div>
+              <p class="text-sm text-muted leading-relaxed">
+                Gas/fluid handling, chemical reactions, soil telemetry, smart homes, and industrial control panels.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHEET 02 / SELECTED WORK -->
+        <section id="projects" class="space-y-6 pb-12 border-b border-rule">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-leaf font-semibold">
+                SHEET 02 / SELECTED WORK
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+                Projects &amp; Studies
+              </h2>
+            </div>
+
+            <!-- Sharp Filter Row -->
+            <div id="filterBar" class="flex flex-wrap gap-1.5 font-mono text-xs">
+              <button type="button" data-filter="all" class="filter-btn px-2.5 py-1 border border-ink bg-ink text-paper rounded-[2px]">All (7)</button>
+              <button type="button" data-filter="vision" class="filter-btn px-2.5 py-1 border border-rule bg-surface text-ink hover:border-ink rounded-[2px]">Vision</button>
+              <button type="button" data-filter="embedded" class="filter-btn px-2.5 py-1 border border-rule bg-surface text-ink hover:border-ink rounded-[2px]">Embedded</button>
+              <button type="button" data-filter="robotics" class="filter-btn px-2.5 py-1 border border-rule bg-surface text-ink hover:border-ink rounded-[2px]">Robotics</button>
+              <button type="button" data-filter="systems" class="filter-btn px-2.5 py-1 border border-rule bg-surface text-ink hover:border-ink rounded-[2px]">Systems</button>
+            </div>
+          </div>
+
+          <!-- Ruled Specification Ledger -->
+          <div id="projectsLedger" class="border-t border-b border-rule divide-y divide-rule bg-surface/80">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- SHEET 03 / EXPERIENCE & STACK -->
+        <section id="experience" class="space-y-8 pb-12 border-b border-rule">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-leaf font-semibold">
+              SHEET 03 / EXPERIENCE &amp; STACK
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+              Experience, Education &amp; Tools
+            </h2>
+          </div>
+
+          <!-- Experience & Education Table/Timeline -->
+          <div class="border-t border-b border-rule divide-y divide-rule bg-surface/80">
+            <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-2 sm:gap-6">
+              <div class="font-mono text-xs text-muted">Dec 2026 – Present</div>
+              <div>
+                <div class="font-display font-semibold text-base text-ink">Electrical Engineering Intern — <span class="text-leaf">Al Fajr Al Jadid, Kuwait</span></div>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Assembling and wiring DOL, Star-Delta, and Hand-Off-Auto (HOA) motor starter control panels with fire alarm override integration; drafting IEC-standard schematics and BOMs in QElectroTech (thermal-magnetic protection, cross-wired interlocks, phase-reversal logic).
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-2 sm:gap-6">
+              <div class="font-mono text-xs text-muted">Sep 2024 – Dec 2026</div>
+              <div>
+                <div class="font-display font-semibold text-base text-ink">Event Host &amp; VR Systems Operator — <span class="text-ink">Active Reality, Portishead, UK</span></div>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Operated Vex Play arena software and handled live VR hardware, tracking, and network troubleshooting; earned 20+ positive reviews.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-2 sm:gap-6">
+              <div class="font-mono text-xs text-muted">Jun 2023 – Aug 2024</div>
+              <div>
+                <div class="font-display font-semibold text-base text-ink">Apprentice Electrician — <span class="text-ink">Armenia General Trading &amp; Contracting, Kuwait</span></div>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Assembled and wired circuit boxes under strict safety standards; AutoCAD electrical diagrams and Fusion 360 3D modeling.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-2 sm:gap-6 bg-sage/50">
+              <div class="font-mono text-xs text-muted">2023 – 2026</div>
+              <div>
+                <div class="font-display font-semibold text-base text-ink">BEng (Hons) Robotics — First-Class Honours</div>
+                <p class="text-sm text-muted mt-0.5">University of the West of England (UWE Bristol)</p>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-2 sm:gap-6">
+              <div class="font-mono text-xs text-muted">2020 – 2023</div>
+              <div>
+                <div class="font-display font-semibold text-base text-ink">A-Levels &amp; IGCSEs</div>
+                <p class="text-sm text-muted mt-0.5">UWE Bristol International College / Oxford Academy, Kuwait — A-Levels: Math (81%), Physics (82%); AS Math: A; 7 IGCSEs graded 9–7.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Ruled Technical Stack -->
+          <div class="border border-rule rounded-[2px] bg-surface overflow-hidden">
+            <div class="px-4 py-2.5 bg-paper border-b border-rule font-mono text-[11px] uppercase tracking-wider text-muted">
+              Technical Stack
+            </div>
+            <div class="divide-y divide-rule text-sm">
+              <div class="p-3.5 sm:px-4 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-4">
+                <div class="font-mono text-xs font-semibold text-ink">Embedded &amp; Control</div>
+                <div class="font-mono text-xs text-muted leading-relaxed">Embedded C (STM32), Arduino, VHDL / Quartus Prime, UART / I²C / RS485 Modbus, QElectroTech, DOL / Star-Delta / HOA, Oscilloscopes, EAGLE</div>
+              </div>
+              <div class="p-3.5 sm:px-4 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-4">
+                <div class="font-mono text-xs font-semibold text-ink">Vision &amp; AI</div>
+                <div class="font-mono text-xs text-muted leading-relaxed">Python, OpenCV, NumPy, HSV / LAB, Watershed, CNNs, YOLOv8</div>
+              </div>
+              <div class="p-3.5 sm:px-4 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-4">
+                <div class="font-mono text-xs font-semibold text-ink">Robotics &amp; Simulation</div>
+                <div class="font-mono text-xs text-muted leading-relaxed">ROS, Gazebo, MATLAB, EKF / Particle Filters</div>
+              </div>
+              <div class="p-3.5 sm:px-4 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-4">
+                <div class="font-mono text-xs font-semibold text-ink">CAD &amp; Tools</div>
+                <div class="font-mono text-xs text-muted leading-relaxed">Fusion 360, SolidWorks, AutoCAD, Git, Linux, SQLite</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHEET 04 / AVAILABILITY & CONTACT -->
+        <section id="contact" class="space-y-6">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-leaf font-semibold">
+              SHEET 04 / AVAILABILITY &amp; CONTACT
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">
+              Availability &amp; Contact
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 border border-rule bg-surface rounded-[2px] divide-y md:divide-y-0 md:divide-x divide-rule text-sm">
+            <div class="p-5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Role focus</div>
+              <p class="text-ink leading-relaxed">
+                Junior or graduate roles in Robotics, Embedded Firmware, Computer Vision, or Control Systems.
+              </p>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Work preference</div>
+              <p class="text-ink leading-relaxed">
+                Remote-first (where I do my deepest focused work with a laptop), while remaining open to strong hybrid or on-site opportunities.
+              </p>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Visa &amp; relocation</div>
+              <p class="text-ink leading-relaxed">
+                UK Graduate Visa holder and open to long-term international sponsorship / relocation worldwide.
+              </p>
+            </div>
+          </div>
+
+          <div class="border border-rule bg-surface rounded-[2px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 font-mono text-xs text-ink">
+              <div><span class="text-muted">Email:</span> varoujarmoudjian2005@gmail.com</div>
+              <div><span class="text-muted">Kuwait:</span> +965 51134738 &nbsp;·&nbsp; <span class="text-muted">UK:</span> +44 7771 490474</div>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs shrink-0">
+              <button
+                type="button"
+                id="copyEmailMainBtn"
+                class="px-3.5 py-2 bg-leaf text-white border border-ink rounded-[2px] hover:bg-leafHover transition-colors font-medium">
+                Copy email
+              </button>
+              <a
+                href="https://github.com/Vajoj"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 bg-surface text-ink border border-rule hover:border-ink rounded-[2px] transition-colors">
+                GitHub (@Vajoj)
+              </a>
+              <a
+                href="https://www.linkedin.com/in/varouj-armoudjian-6421922a9/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 bg-surface text-ink border border-rule hover:border-ink rounded-[2px] transition-colors">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- =============================================================== -->
+      <!-- VIEW 2: DIGITAL ART GALLERY (STRICTLY HIDDEN ON LOAD)           -->
+      <!-- =============================================================== -->
+      <main id="artView" class="hidden space-y-10">
+        <section id="art-gallery" class="space-y-6 pb-10 border-b border-rule">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-clay font-semibold">
+              SHEET A1 / DIGITAL ART GALLERY
+            </div>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-1">
+              Gallery
+            </h1>
+            <p class="text-sm sm:text-base text-muted mt-2">
+              Selected paintings and sketches. Click any piece to view full size.
+            </p>
+          </div>
+
+          <!-- Artwork Grid (Title, Category, Medium ONLY — zero AI descriptions) -->
+          <div id="artGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Art View Contact Strip -->
+        <section id="art-contact" class="border border-rule bg-surface rounded-[2px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 font-mono text-xs text-ink">
+            <div class="text-clay font-semibold uppercase tracking-wider text-[10px]">Contact</div>
+            <div>varoujarmoudjian2005@gmail.com</div>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs shrink-0">
+            <button
+              type="button"
+              id="copyEmailArtBtn"
+              class="px-3.5 py-2 bg-clay text-white border border-ink rounded-[2px] hover:bg-clayHover transition-colors font-medium">
+              Copy email
+            </button>
+            <button
+              type="button"
+              id="backToEngBtn"
+              class="px-3.5 py-2 bg-surface text-ink border border-rule hover:border-ink rounded-[2px] transition-colors">
+              ← Engineering view
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Mobile Footer Stamp -->
+      <footer class="lg:hidden mt-12 pt-6 border-t border-rule font-mono text-[11px] text-muted flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <span>© 2026 Varouj Armoudjian</span>
         <span>Last updated: December 24, 2026</span>
-      </div>
+      </footer>
+
     </div>
-  </footer>
+  </div>
 
-  <!-- Case Study & Artwork Detail Modal -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
-    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-panel border border-line shadow-2xl p-6 sm:p-8">
-      <button id="closeModalBtn" aria-label="Close Modal" class="sticky top-0 z-10 float-right p-2 rounded-lg bg-canvas hover:bg-panelHover border border-line text-zinc-300 hover:text-cream transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+  <!-- ================================================================= -->
+  <!-- DRAFTING-SHEET MODAL (PROJECTS & ART LIGHTBOX)                    -->
+  <!-- ================================================================= -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/60 backdrop-blur-[1px]">
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface border border-ink rounded-[2px] p-6 sm:p-8 shadow-[6px_6px_0_#1E2421]">
+      <button
+        type="button"
+        id="closeModalBtn"
+        aria-label="Close dialog"
+        class="sticky top-0 z-10 float-right px-2.5 py-1 border border-ink bg-paper hover:bg-ink hover:text-paper text-ink font-mono text-xs rounded-[2px] transition-colors">
+        Close [ESC]
       </button>
-
-      <div id="modalContent" class="clear-both">
+      <div id="modalBody" class="clear-both pt-2">
         <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 px-4 py-3 rounded-lg bg-leafLight text-canvas font-semibold text-sm shadow-xl flex items-center gap-2">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-    </svg>
-    <span id="toastText">Copied to clipboard!</span>
+  <!-- Sharp Editorial Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 bg-ink text-paper border border-ink rounded-[2px] font-mono text-xs shadow-[3px_3px_0_#2D6A4F]">
+    Copied varoujarmoudjian2005@gmail.com
   </div>
 
   <script>
-    // =========================================================================
-    // 1. ENGINEERING PROJECTS DATA
-    // =========================================================================
-    const PROJECTS = [
-      {
-        id: 'cv-vision',
-        categories: ['vision'],
-        badge: 'Computer Vision',
-        badgeColor: 'text-leafLight bg-leaf/15 border-leaf/30',
-        title: 'Color-Band Resistor Decoder & Dense Orchard Apple Counter',
-        metric: 'MAE 22.13 Apples • Perspective Warp + HSV + Watershed',
-        summary: 'Two classical machine-vision pipelines built with HSV color-space math, perspective alignment, morphological kernels, and Watershed segmentation.',
-        tags: ['Python', 'OpenCV', 'NumPy', 'HSV Segmentation', 'Watershed'],
-        visualDiagram: `
-          <div class="p-4 rounded-xl bg-canvas border border-line font-mono text-xs text-zinc-300 overflow-x-auto">
-            <div class="text-leafLight mb-2">// Dual Vision Pipeline Architecture</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-3 rounded-lg bg-panel border border-line">
-                <div class="text-warmGold font-semibold mb-1">1. Resistor Decoder</div>
-                <div>BGR → HSV Saturation Check → Binary Mask → minAreaRect Warp → 10% Lead Crop → Morph Close/Open (3×3) → Band Sort → Ohms</div>
-              </div>
-              <div class="p-3 rounded-lg bg-panel border border-line">
-                <div class="text-leafLight font-semibold mb-1">2. MinneApple Counter</div>
-                <div>BGR → Dual Red + Yellow HSV Masks → Morph Open → Euclidean Distance Transform → Watershed Split → Circularity Filter</div>
-              </div>
-            </div>
-          </div>
-        `,
-        problem: 'In real photos, shiny resistor leads and angled orientations trigger false color detections, while in sunlit orchards (MinneApple dataset), clusters of red and yellow apples touch and overlap behind leaf shadows.',
-        approach: [
-          'Resistor Alignment & Isolation: Used cv2.minAreaRect and corner-sorting perspective transforms to horizontally flatten angled resistors, cropping outer 10% margins so metallic leads never pollute band masks.',
-          'Morphological Band Refinement: Applied 3×3 closing and opening kernels on HSV masks, filtering candidates by aspect ratio (>1.2) and color confidence (>70%) before computing 4- and 5-band resistance values.',
-          'Separating Touching Apples: Combined dual wrap-around red and yellow HSV ranges with a Euclidean Distance Transform and Watershed segmentation to split clustered fruit into countable instances.'
-        ],
-        takeaway: 'Achieved MAE 22.13 / RMSE 26.43 on orchard scenes and high accuracy on well-lit resistors—while revealing where rule-based HSV thresholds hit their ceiling on mixed backgrounds.'
-      },
-      {
-        id: 'stm32-signals',
-        categories: ['embedded'],
-        badge: 'Embedded & Signals',
-        badgeColor: 'text-warmGold bg-warmGold/15 border-warmGold/30',
-        title: 'Bare-Metal STM32 Firmware, FPGA Logic & Bench Verification',
-        metric: '240 ns Register Latency • I²C DMA • Tektronix & VirtualBench',
-        summary: 'Low-level ARM Cortex-M firmware in C, Quartus Prime VHDL digital logic, and analog/mixed-signal bench verification bridging SPICE simulations with real oscilloscope waveforms.',
-        tags: ['Embedded C', 'STM32F446RE', 'VHDL / Quartus', 'UART / I²C / DMA', 'Oscilloscopes'],
-        visualDiagram: `
-          <div class="p-4 rounded-xl bg-canvas border border-line font-mono text-xs text-zinc-300">
-            <div class="text-warmGold mb-2">// Measured GPIO Toggle Latency</div>
-            <div class="space-y-2">
-              <div>
-                <div class="flex justify-between mb-1"><span>HAL_GPIO_WritePin()</span><span class="text-zinc-400">1,642 ns</span></div>
-                <div class="w-full h-2 rounded bg-panel"><div class="h-2 rounded bg-zinc-500 w-full"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between mb-1"><span>CMSIS Struct (GPIOA->ODR)</span><span class="text-warmGold">400 ns</span></div>
-                <div class="w-full h-2 rounded bg-panel"><div class="h-2 rounded bg-warmGold w-1/4"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between mb-1"><span>Direct Memory Pointer (0x40020014)</span><span class="text-leafLight">240 ns (~6.8× faster)</span></div>
-                <div class="w-full h-2 rounded bg-panel"><div class="h-2 rounded bg-leafLight w-[15%]"></div></div>
-              </div>
-            </div>
-          </div>
-        `,
-        problem: 'High-level microcontroller abstractions introduce hidden latency and blocking delays that break deterministic timing when running parallel interrupts, sensor buses, and motor/LED PWM control.',
-        approach: [
-          'Register-Level Benchmarking: Measured button-to-LED latency on an STM32F446RE across HAL (1.64 µs), CMSIS (400 ns), and direct memory-mapped register access (240 ns).',
-          'Non-Blocking Interrupt Architecture: Replaced blocking while-loop delays with TIM2/TIM6 hardware timer interrupts, interrupt-driven UART bridges (115200 bps), I²C + DMA streaming from an LSM6DSO 6-axis IMU, and Quadrature Encoder (QEI) rollover tracking.',
-          'Simulation vs. Bench Reality: Built and probed RC/RL/RLC transients, Zener-regulated bridge rectifiers, discrete MOSFET/BJT gates, and 741 op-amp stages on Tektronix scopes.'
-        ],
-        takeaway: 'Probing physical circuits after simulating them in Multisim builds solid intuition for real-world noise, grounding references, and hardware-software timing boundaries.'
-      },
-      {
-        id: 'ros-slam-cnn',
-        categories: ['robotics', 'vision'],
-        badge: 'Robotics & AI',
-        badgeColor: 'text-coral bg-coral/15 border-coral/30',
-        title: 'ROS Probabilistic Localization (EKF/PF) & 3-Digit Scene Reader',
-        metric: '3.15m → 0.49m Mean L2 Error • 98.95% Custom CNN Accuracy',
-        summary: 'End-to-end mobile robot state estimation in ROS/Gazebo fused with a multi-scale CNN sliding-window detector for reading 3-digit markers in cluttered indoor spaces.',
-        tags: ['ROS / Gazebo', 'EKF & Particle Filter', 'LIDAR Mapping', 'MATLAB', 'CNN + NMS'],
-        visualDiagram: `
-          <div class="p-4 rounded-xl bg-canvas border border-line font-mono text-xs text-zinc-300">
-            <div class="text-coral mb-2">// Sensor Fusion & Detection Benchmarks</div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
-              <div class="p-2.5 rounded-lg bg-panel border border-line">
-                <div class="text-zinc-400 text-[11px]">Dead Reckoning Drift</div>
-                <div class="text-coral font-bold text-sm mt-0.5">3.154 m</div>
-              </div>
-              <div class="p-2.5 rounded-lg bg-panel border border-line">
-                <div class="text-zinc-400 text-[11px]">EKF + ArUco Fusion</div>
-                <div class="text-leafLight font-bold text-sm mt-0.5">0.492 m</div>
-              </div>
-              <div class="p-2.5 rounded-lg bg-panel border border-line col-span-2 sm:col-span-1">
-                <div class="text-zinc-400 text-[11px]">5-Layer CNN (14s train)</div>
-                <div class="text-warmGold font-bold text-sm mt-0.5">98.95% Acc</div>
-              </div>
-            </div>
-          </div>
-        `,
-        problem: 'Mobile robots accumulate severe rotational odometry drift over long runs, while reading handwritten room/asset numbers "in the wild" causes false positives on textured walls and patterned rugs.',
-        approach: [
-          'ROS Wall-Following & LIDAR Mapping: Programmed a proportional left-wall controller (Kp = 8.0) with safety overrides in Gazebo over a 420 s run, constructing a 0.1 m/cell log-odds occupancy grid from /scan data.',
-          'EKF & 200-Particle Monte Carlo Filter: Fused noisy velocity odometry with ArUco visual landmark range-bearing updates, cutting mean L2 trajectory error by 84% (from 3.154 m down to 0.492 m).',
-          'In-the-Wild 3-Digit CNN Extractor: Outperformed kNN + Hu Moments (73.6%) with a custom CNN (98.95%), adding a dedicated "Background" rejection class, Non-Maximum Suppression (NMS), and row-alignment sorting.'
-        ],
-        takeaway: 'Seeing the EKF snap a drifting trajectory back onto ground truth upon sighting an ArUco marker showed how essential landmark fusion is for reliable mobile autonomy.'
-      },
-      {
-        id: 'mars-dust',
-        categories: ['robotics'],
-        badge: 'Space Systems',
-        badgeColor: 'text-sky-400 bg-sky-400/15 border-sky-400/30',
-        title: 'Planetary Solar Array Dust Mitigation: Coatings vs. Actuators',
-        metric: '~315 mW → 0 mW Dust Loss Curve • Systems Trade-Off Study',
-        summary: 'Feasibility and trade-off study comparing lightweight mechanical wiper arms against electrodynamic dust-repelling coatings for Mars exploration vehicles.',
-        tags: ['Space Robotics', 'Systems Engineering', 'Martian Regolith', 'Power/Mass Budgets'],
-        visualDiagram: `
-          <div class="p-4 rounded-xl bg-canvas border border-line font-mono text-xs text-zinc-300">
-            <div class="text-sky-400 mb-2">// Trade-Off Matrix: Martian Solar Array Cleaning</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-3 rounded-lg bg-panel border border-line">
-                <div class="text-cream font-semibold">Mechanical Wiper / Arm</div>
-                <div class="text-zinc-400 mt-1">+ Proven terrestrial desert analog<br/>- Adds actuator mass, joints &amp; abrasion risk</div>
-              </div>
-              <div class="p-3 rounded-lg bg-panel border border-line">
-                <div class="text-sky-400 font-semibold">Electrodynamic Coating</div>
-                <div class="text-zinc-400 mt-1">+ Zero moving parts, low mass<br/>- Requires optical transmittance validation</div>
-              </div>
-            </div>
-          </div>
-        `,
-        problem: 'Fine, iron-rich electrostatic Martian dust adheres tenaciously to solar panels—empirical curves show roughly 55 g of regolith accumulation can collapse solar power output from ~315 mW to near zero.',
-        approach: [
-          'Environmental Scaling: Used terrestrial desert PV cleaning robots as a baseline and modeled what shifts under Martian gravity (~0.38g), thin atmosphere, and electrostatic dust adhesion.',
-          'Cross-Disciplinary Comparison: Evaluated lightweight mechanical manipulator concepts against active electrodynamic dust shields across mass penalty, power draw, and optical light transmission.'
-        ],
-        takeaway: 'Good systems engineering means picking the right tool for the mass/power budget—not forcing a robotic arm where materials science or coatings work better.'
-      },
-      {
-        id: 'botanist-rig',
-        categories: ['vision', 'embedded', 'robotics'],
-        badge: 'Personal R&D • Active',
-        badgeColor: 'text-leafLight bg-leaf/15 border-leaf/30',
-        title: 'Autonomous Indoor Horticulture & Plant Health Rig',
-        metric: 'RS485 Modbus RTU + SQLite + Deterministic CV Pipeline',
-        summary: 'Self-initiated indoor robotics & computer vision testbed pairing raw 7-in-1 soil chemistry telemetry and multi-spectral light sensing with fixed-exposure plant morphology tracking.',
-        tags: ['Python', 'SQLite', 'RS485 Modbus', 'OpenCV / picamera2', 'Soil Chemistry'],
-        visualDiagram: `
-          <div class="p-4 rounded-xl bg-canvas border border-line font-mono text-xs text-zinc-300">
-            <div class="text-leafLight mb-2">// Closed-Loop Botanical Data &amp; Vision Schema</div>
-            <div>[RS485 7-in-1 Probe: N, P, K, pH, EC, VWC, Temp] ──┐</div>
-            <div>[I²C Spectral AS7341 + SHT45 Microclimate] ────────┼─▶ SQLite (botanist.db)</div>
-            <div>[Fixed-Gain Camera + ColorChecker Reference] ────┘         └─▶ Leaf HSV Segmentation</div>
-          </div>
-        `,
-        problem: 'Consumer plant gadgets lock sensor data in closed apps and use auto-exposure cameras—making reliable visual tracking of leaf color, canopy area, and growth stages impossible across weeks.',
-        approach: [
-          'Botanical Database: Designed a relational SQLite schema (botanist.db) linking stage-by-stage target profiles with time-series sensor and image logs.',
-          'Raw Bus Polling: Architected around unencrypted RS485 Modbus RTU holding-register reads (N, P, K, pH, EC, moisture, temp) and I²C spectral channels.',
-          'Deterministic Capture: Locked camera analogue gain, exposure time, and white balance alongside an in-frame color reference card for repeatable HSV/LAB segmentation.'
-        ],
-        takeaway: 'Combines chemistry, embedded serial protocols, database design, and custom computer vision in one practical indoor growing rig.'
-      }
-    ];
+    (() => {
+      // ===================================================================
+      // 1. INTERACTIVE NON-HUMAN ROBOT FACE SVG (4 MOODS + SUBTLE BLINK)
+      // ===================================================================
+      const ROBOT_MOODS = [
+        {
+          name: 'calm',
+          svg: `
+            <svg viewBox="0 0 48 30" class="w-8 h-5" fill="none" aria-hidden="true">
+              <circle cx="16" cy="12" r="2.6" fill="#FCFBF8" />
+              <circle cx="32" cy="12" r="2.6" fill="#FCFBF8" />
+              <line x1="18" y1="21" x2="30" y2="21" stroke="#FCFBF8" stroke-width="2.2" stroke-linecap="round" />
+            </svg>`
+        },
+        {
+          name: 'curious',
+          svg: `
+            <svg viewBox="0 0 48 30" class="w-8 h-5" fill="none" aria-hidden="true">
+              <circle cx="16" cy="11.5" r="2.9" fill="#FCFBF8" />
+              <rect x="29" y="10.5" width="6" height="2.4" rx="1" fill="#FCFBF8" />
+              <circle cx="24" cy="21" r="2.1" stroke="#FCFBF8" stroke-width="1.8" />
+            </svg>`
+        },
+        {
+          name: 'happy',
+          svg: `
+            <svg viewBox="0 0 48 30" class="w-8 h-5" fill="none" aria-hidden="true">
+              <path d="M12.5 13.5 Q16 9 19.5 13.5" stroke="#FCFBF8" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M28.5 13.5 Q32 9 35.5 13.5" stroke="#FCFBF8" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M18 19.5 Q24 24.5 30 19.5" stroke="#FCFBF8" stroke-width="2.2" stroke-linecap="round" />
+            </svg>`
+        },
+        {
+          name: 'blink',
+          svg: `
+            <svg viewBox="0 0 48 30" class="w-8 h-5" fill="none" aria-hidden="true">
+              <line x1="12.5" y1="12" x2="19.5" y2="12" stroke="#FCFBF8" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="28.5" y1="12" x2="35.5" y2="12" stroke="#FCFBF8" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="19" y1="20.5" x2="29" y2="20.5" stroke="#FCFBF8" stroke-width="2.2" stroke-linecap="round" />
+            </svg>`
+        }
+      ];
 
-    // =========================================================================
-    // 2. DIGITAL ART GALLERY DATA (NO AI FLUFF)
-    // =========================================================================
-    const ARTWORKS = [
-      {
-        id: 'gold-orb',
-        category: 'Material Study',
-        badgeColor: 'text-warmGold bg-warmGold/15 border-warmGold/30',
-        title: 'Golden Orb',
-        medium: 'Digital Painting',
-        imageSrc: 'Images/Gold%20orb.png'
-      },
-      {
-        id: 'ruby-orb',
-        category: 'Material Study',
-        badgeColor: 'text-coral bg-coral/15 border-coral/30',
-        title: 'Ruby Orb',
-        medium: 'Digital Painting',
-        imageSrc: 'Images/Ruby%20orb.png'
-      },
-      {
-        id: 'pearls',
-        category: 'Material Study',
-        badgeColor: 'text-sky-400 bg-sky-400/15 border-sky-400/30',
-        title: 'Pearls',
-        medium: 'Digital Painting',
-        imageSrc: 'Images/Pearls.png'
-      },
-      {
-        id: 'juicy-plum',
-        category: 'Still Life',
-        badgeColor: 'text-fuchsia-300 bg-fuchsia-500/15 border-fuchsia-500/30',
-        title: 'Juicy Plum',
-        medium: 'Digital Painting',
-        imageSrc: 'Images/JuicyPlum.jpg'
-      },
-      {
-        id: 'dahlia',
-        category: 'Botanical',
-        badgeColor: 'text-pink-300 bg-pink-500/15 border-pink-500/30',
-        title: 'Dahlia',
-        medium: 'Digital Illustration',
-        imageSrc: 'Images/Dahlia.jpg'
-      },
-      {
-        id: 'aura',
-        category: 'Sketchbook',
-        badgeColor: 'text-leafLight bg-leaf/15 border-leaf/30',
-        title: 'Aura',
-        medium: 'Pencil Sketch',
-        imageSrc: 'Images/Aura.png'
-      }
-    ];
+      let moodIndex = 0;
+      const robotDesktop = document.getElementById('robotBadgeDesktop');
+      const robotMobile = document.getElementById('robotBadgeMobile');
+      const robotStateCaption = document.getElementById('robotStateCaption');
 
-    // =========================================================================
-    // 3. TOP-LEVEL VIEW SWITCHER (ENGINEERING <-> DIGITAL ART)
-    // =========================================================================
-    const engineeringView = document.getElementById('engineeringView');
-    const artView = document.getElementById('artView');
-    const tabBtnEngineering = document.getElementById('tabBtnEngineering');
-    const tabBtnArt = document.getElementById('tabBtnArt');
-    const engNavLinks = document.getElementById('engNavLinks');
-    const artNavLinks = document.getElementById('artNavLinks');
-    const mobileEngLinks = document.getElementById('mobileEngLinks');
-    const mobileArtLinks = document.getElementById('mobileArtLinks');
-    const brandDot = document.getElementById('brandDot');
-
-    function setActiveView(view, updateHash = true) {
-      const isArt = view === 'art';
-
-      if (isArt) {
-        engineeringView.classList.add('hidden');
-        artView.classList.remove('hidden');
-
-        tabBtnArt.className = 'view-toggle-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-warmGold text-canvas';
-        tabBtnArt.setAttribute('aria-selected', 'true');
-        tabBtnEngineering.className = 'view-toggle-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-cream';
-        tabBtnEngineering.setAttribute('aria-selected', 'false');
-
-        engNavLinks.classList.remove('lg:flex');
-        artNavLinks.classList.add('lg:flex');
-        mobileEngLinks.classList.add('hidden');
-        mobileArtLinks.classList.remove('hidden');
-
-        brandDot.classList.remove('bg-leafLight');
-        brandDot.classList.add('bg-warmGold');
-
-        if (updateHash) history.replaceState(null, '', '#art');
-      } else {
-        artView.classList.add('hidden');
-        engineeringView.classList.remove('hidden');
-
-        tabBtnEngineering.className = 'view-toggle-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-leafLight text-canvas';
-        tabBtnEngineering.setAttribute('aria-selected', 'true');
-        tabBtnArt.className = 'view-toggle-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-cream';
-        tabBtnArt.setAttribute('aria-selected', 'false');
-
-        artNavLinks.classList.remove('lg:flex');
-        engNavLinks.classList.add('lg:flex');
-        mobileArtLinks.classList.add('hidden');
-        mobileEngLinks.classList.remove('hidden');
-
-        brandDot.classList.remove('bg-warmGold');
-        brandDot.classList.add('bg-leafLight');
-
-        if (updateHash && window.location.hash === '#art') {
-          history.replaceState(null, '', window.location.pathname);
+      function drawRobotMood(idx) {
+        const mood = ROBOT_MOODS[idx];
+        robotDesktop.innerHTML = mood.svg;
+        robotMobile.innerHTML = mood.svg;
+        if (robotStateCaption) {
+          robotStateCaption.textContent = `state: ${mood.name}`;
         }
       }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    tabBtnEngineering.addEventListener('click', () => setActiveView('engineering'));
-    tabBtnArt.addEventListener('click', () => setActiveView('art'));
-    document.querySelectorAll('[data-switch-art]').forEach(btn => {
-      btn.addEventListener('click', () => setActiveView('art'));
-    });
-    document.querySelectorAll('[data-switch-eng]').forEach(btn => {
-      btn.addEventListener('click', () => setActiveView('engineering'));
-    });
-
-    // =========================================================================
-    // 4. RENDER ENGINEERING PROJECTS & MODAL
-    // =========================================================================
-    const grid = document.getElementById('projectsGrid');
-    const modal = document.getElementById('projectModal');
-    const modalContent = document.getElementById('modalContent');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-
-    function renderProjects(filter = 'all') {
-      const filtered = filter === 'all'
-        ? PROJECTS
-        : PROJECTS.filter(p => p.categories.includes(filter));
-
-      grid.innerHTML = filtered.map(project => `
-        <article data-id="${project.id}" class="project-card cursor-pointer group rounded-xl bg-panel hover:bg-panelHover border border-line hover:border-leafLight/60 p-6 transition-all flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded text-[11px] font-mono border ${project.badgeColor}">
-                ${project.badge}
-              </span>
-              <span class="text-xs font-mono text-zinc-400 group-hover:text-leafLight transition-colors">
-                Details →
-              </span>
-            </div>
-
-            <h3 class="font-display text-xl font-bold text-cream group-hover:text-leafLight transition-colors mb-2">
-              ${project.title}
-            </h3>
-
-            <div class="text-xs font-mono text-zinc-300 bg-canvas border border-line rounded-lg px-3 py-2 mb-4">
-              ${project.metric}
-            </div>
-
-            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              ${project.summary}
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-line">
-            ${project.tags.map(tag => `
-              <span class="px-2 py-0.5 rounded bg-canvas text-zinc-300 font-mono text-[11px] border border-line">
-                ${tag}
-              </span>
-            `).join('')}
-          </div>
-        </article>
-      `).join('');
-
-      document.querySelectorAll('.project-card').forEach(card => {
-        card.addEventListener('click', () => openProjectModal(card.dataset.id));
+      document.querySelectorAll('.robot-face-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          moodIndex = (moodIndex + 1) % ROBOT_MOODS.length;
+          drawRobotMood(moodIndex);
+        });
       });
-    }
 
-    function openProjectModal(id) {
-      const p = PROJECTS.find(item => item.id === id);
-      if (!p) return;
+      drawRobotMood(moodIndex);
 
-      modalContent.innerHTML = `
-        <span class="inline-block px-2.5 py-1 rounded text-xs font-mono border ${p.badgeColor} mb-3">
-          ${p.badge}
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-cream mb-2">${p.title}</h2>
-        <p class="text-xs font-mono text-leafLight mb-6">${p.metric}</p>
+      // Subtle occasional blink while in calm mode
+      setInterval(() => {
+        if (moodIndex === 0) {
+          robotDesktop.innerHTML = ROBOT_MOODS[3].svg;
+          robotMobile.innerHTML = ROBOT_MOODS[3].svg;
+          setTimeout(() => {
+            if (moodIndex === 0) {
+              robotDesktop.innerHTML = ROBOT_MOODS[0].svg;
+              robotMobile.innerHTML = ROBOT_MOODS[0].svg;
+            }
+          }, 180);
+        }
+      }, 6500);
 
-        ${p.visualDiagram}
+      // ===================================================================
+      // 2. EXACT 7 ENGINEERING PROJECTS
+      // ===================================================================
+      const PROJECTS = [
+        {
+          id: 'botanist-rig',
+          num: '01',
+          categories: ['vision', 'embedded', 'robotics'],
+          status: 'Planned / Early R&D',
+          statusClass: 'bg-sage text-leaf border-leaf/35',
+          title: 'Botanist Vision & Habitat Care Rig',
+          summary: 'Self-initiated indoor horticulture testbed pairing an RS485 Modbus 7-in-1 soil probe, spectral light sensing, fixed-exposure OpenCV leaf tracking, SQLite logging, and minimalist non-human facial expression cues.',
+          metric: 'RS485 Modbus · SQLite · Non-Expert UI',
+          diagram: `
+            <div class="p-4 border border-rule bg-paper font-mono text-xs text-ink overflow-x-auto leading-relaxed">
+              <div class="text-leaf font-semibold mb-1.5">// Planned System Architecture (Planning / Early Setup)</div>
+              <div>[RS485 7-in-1 Soil Probe: N, P, K, pH, EC, VWC, Temp] ──┐</div>
+              <div>[Spectral Light Sensor + Microclimate] ─────────────────┼─▶ SQLite Telemetry Log</div>
+              <div>[Fixed-Exposure Camera + Color Reference] ──────────────┘    └─▶ HSV Leaf Tracking + Minimalist Face UI</div>
+            </div>`,
+          problem: 'Consumer plant gadgets lock sensor data in closed apps and rely on auto-exposure cameras—and technical dashboards feel intimidating to everyday people unfamiliar with robotics.',
+          steps: [
+            'Paired RS485 Modbus 7-in-1 soil telemetry and spectral light sensing with a relational SQLite logging schema.',
+            'Planned fixed-exposure OpenCV leaf tracking so color and canopy changes remain comparable across weeks.',
+            'Designed minimalist, non-human facial expressions and gentle color cues so anyone unfamiliar with robotics can check plant or habitat needs at a glance.',
+            'Honest status note: This project is currently in the planning and early setup stage rather than a completed physical build.'
+          ],
+          takeaway: 'Connects approachable non-expert interaction, care for living things, embedded serial buses, and deterministic computer vision in one home-scale project.'
+        },
+        {
+          id: 'suez-recycling',
+          num: '02',
+          categories: ['robotics', 'systems'],
+          status: 'Feasibility · Group Concept',
+          statusClass: 'bg-paper text-muted border-rule',
+          title: 'SUEZ Recycling Separator Concept',
+          summary: 'Retrofittable rotating vacuum drum concept designed to separate flexible plastic film from paper using air permeability differences for a SUEZ recycling facility in Bristol.',
+          metric: 'Air-Permeability Sorting · Retrofit Concept',
+          diagram: `
+            <div class="p-4 border border-rule bg-paper font-mono text-xs text-ink overflow-x-auto leading-relaxed">
+              <div class="text-ink font-semibold mb-1.5">// Separation Principle</div>
+              <div>Mixed Stream (Paper + Flexible Plastic Film) → Rotating Perforated Vacuum Drum</div>
+              <div class="text-muted">• Low air permeability (Plastic Film): adheres to drum surface → carried to Film bin</div>
+              <div class="text-muted">• Higher air permeability (Paper): released / deflected → drops to Paper stream</div>
+            </div>`,
+          problem: 'Flexible plastic film frequently tangles in mechanical screens and contaminates paper recycling streams inside existing facilities.',
+          steps: [
+            'Investigated differences in air permeability and bending stiffness between flexible plastic films and flat paper sheets.',
+            'Designed a retrofittable rotating vacuum drum concept sized to fit existing material-recovery conveyor geometry for a SUEZ facility in Bristol.',
+            'Evaluated feasibility constraints including suction pressure, release zones, and dust clogging risk.'
+          ],
+          takeaway: 'Showed how simple physical principles like air permeability can outperform complex gripping mechanisms in high-throughput recycling environments.'
+        },
+        {
+          id: 'blood-bag',
+          num: '03',
+          categories: ['embedded', 'robotics'],
+          status: 'Coursework · Group',
+          statusClass: 'bg-paper text-ink border-rule',
+          title: 'Autonomous Blood Bag Handling System',
+          summary: 'Low-cost robotic proof-of-concept under a £75 budget (Arduino Uno, SSC-32U, Lynxmotion AL5D arm, LM35 temperature sensor, RFID/barcode, physical safety abort button).',
+          metric: 'Under £75 Budget · Arduino Uno + SSC-32U',
+          diagram: `
+            <div class="p-4 border border-rule bg-paper font-mono text-xs text-ink overflow-x-auto leading-relaxed">
+              <div class="text-ink font-semibold mb-1.5">// Control Stack (My Role: Arduino Control Code)</div>
+              <div>[RFID / Barcode + LM35 Temp + Abort Button] → Arduino Uno → SSC-32U Servo Controller → Lynxmotion AL5D Arm</div>
+            </div>`,
+          problem: 'Manual blood bank sorting and cold-chain checks require repeatable handling, temperature monitoring, and immediate safety cutoff under a strict £75 student budget.',
+          steps: [
+            'Led the Arduino Uno control code integrating SSC-32U servo commands, LM35 temperature monitoring, RFID/barcode inputs, and a physical safety abort button.',
+            'Teammates from mechanical engineering handled physical Lynxmotion AL5D arm modifications and mechanical simulation.',
+            'Kept total proof-of-concept component cost under the £75 budget cap.'
+          ],
+          takeaway: 'Demonstrated clear division of labor across mechanical and embedded control sub-teams while building reliable safety-abort firmware.'
+        },
+        {
+          id: 'cv-resistor-orchard',
+          num: '04',
+          categories: ['vision'],
+          status: 'Coursework · Vision',
+          statusClass: 'bg-paper text-ink border-rule',
+          title: 'Color-Band Resistor Decoder & Dense Orchard Counter',
+          summary: 'Two classical Python/OpenCV pipelines: perspective-warped 4-/5-band resistor decoding and MinneApple orchard counting with dual HSV masks, Euclidean Distance Transform, and Watershed segmentation.',
+          metric: 'MAE 22.13 · RMSE 26.43 (MinneApple)',
+          diagram: `
+            <div class="p-4 border border-rule bg-paper font-mono text-xs text-ink grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 bg-surface border border-rule">
+                <div class="font-semibold mb-1">Resistor Decoder</div>
+                <div class="text-muted">cv2.minAreaRect Warp → HSV Threshold → 3×3 Morph Close/Open → 4-/5-Band Decode</div>
+              </div>
+              <div class="p-3 bg-surface border border-rule">
+                <div class="font-semibold mb-1">Orchard Counter (MinneApple)</div>
+                <div class="text-muted">Dual HSV Masks → Euclidean Distance Transform → Watershed Segmentation → Count</div>
+              </div>
+            </div>`,
+          problem: 'Angled, shiny resistor leads confuse color thresholding, while overlapping red and yellow apples behind dense leaves require separating touching instances.',
+          steps: [
+            'Built perspective-warped 4- and 5-band resistor decoding using cv2.minAreaRect, HSV masks, and 3×3 morphological close/open filtering.',
+            'Developed an orchard apple counting pipeline on the MinneApple dataset (mandatory external dataset; no physical data acquisition) combining dual HSV masks, Euclidean Distance Transform, and Watershed segmentation.',
+            'Evaluated prediction accuracy across dense canopies, achieving MAE 22.13 and RMSE 26.43.'
+          ],
+          takeaway: 'Clarified both the speed and transparency of classical OpenCV color-space pipelines and where fixed thresholds hit their limits on mixed lighting.'
+        },
+        {
+          id: 'ros-slam-cnn',
+          num: '05',
+          categories: ['robotics', 'vision'],
+          status: 'Coursework · Robotics & AI',
+          statusClass: 'bg-paper text-ink border-rule',
+          title: 'ROS Localization (EKF/PF) & 3-Digit Scene Reader',
+          summary: 'Wall-following exploration and 0.1 m/cell LIDAR occupancy grid in Gazebo; EKF/200-particle filter fusing ArUco landmarks; custom CNN vs kNN/Hu Moments with background rejection and NMS.',
+          metric: '3.154 m → 0.492 m L2 · 98.95% CNN Acc',
+          diagram: `
+            <div class="p-4 border border-rule bg-paper font-mono text-xs text-ink grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+              <div class="p-2.5 bg-surface border border-rule"><div class="text-[10px] text-muted">Odometry Drift</div><div class="font-semibold mt-0.5">3.154 m</div></div>
+              <div class="p-2.5 bg-surface border border-rule"><div class="text-[10px] text-muted">EKF + ArUco</div><div class="font-semibold text-leaf mt-0.5">0.492 m</div></div>
+              <div class="p-2.5 bg-surface border border-rule"><div class="text-[10px] text-muted">kNN / Hu Moments</div><div class="font-semibold mt-0.5">73.6%</div></div>
+              <div class="p-2.5 bg-surface border border-rule"><div class="text-[10px] text-muted">Custom CNN</div><div class="font-semibold text-leaf mt-0.5">98.95%</div></div>
+            </div>`,
+          problem: 'Indoor mobile robots drift rapidly using odometry alone, while reading handwritten 3-digit markers in clutter produces frequent false positives.',
+          steps: [
+            'Built wall-following exploration and a 0.1 m/cell LIDAR occupancy grid map in Gazebo.',
+            'Fused ArUco landmarks in an EKF and a 200-particle filter, cutting mean trajectory L2 error from 3.154 m down to 0.492 m.',
+            'Compared a custom CNN (98.95% accuracy) against kNN/Hu Moments (73.6%), adding a background rejection class and Non-Maximum Suppression (NMS).'
+          ],
+          takeaway: 'Showed directly how landmark updates correct cumulative drift and why dedicated background rejection matters in real-world digit detection.'
+        },
+        {
+          id: 'stm32-fpga',
+          num: '06',
+          categories: ['embedded'],
+          status: 'Lab / Firmware',
+          statusClass: 'bg-paper text-ink border-rule',
+          title: 'Bare-Metal STM32 Firmware, FPGA & Bench Signals',
+          summary: 'STM32F446RE direct register GPIO toggle, TIM2/TIM6 interrupts, UART/I²C DMA (LSM6DSO IMU), QEI rollover tracking, Quartus Prime VHDL, and Tektronix oscilloscope probing vs Multisim simulation.',
+          metric: '240 ns Direct Reg vs 1,642 ns HAL',
+          diagram: `
+            <div class="p-4 border border-rule bg-paper font-mono text-xs text-ink space-y-2">
+              <div class="font-semibold mb-1">// STM32F446RE GPIO Toggle Latency</div>
+              <div class="flex justify-between"><span>HAL</span><span>1,642 ns</span></div>
+              <div class="w-full h-2 bg-surface border border-rule"><div class="h-full bg-muted w-full"></div></div>
+              <div class="flex justify-between"><span>CMSIS</span><span>400 ns</span></div>
+              <div class="w-full h-2 bg-surface border border-rule"><div class="h-full bg-clay w-[24%]"></div></div>
+              <div class="flex justify-between"><span>Direct Register</span><span class="text-leaf font-semibold">240 ns</span></div>
+              <div class="w-full h-2 bg-surface border border-rule"><div class="h-full bg-leaf w-[15%]"></div></div>
+            </div>`,
+          problem: 'Blocking firmware loops and high-level hardware wrappers hide timing overhead across interrupts, sensor buses, and encoder inputs.',
+          steps: [
+            'Benchmarked STM32F446RE GPIO toggle latency: direct register (240 ns) vs CMSIS (400 ns) vs HAL (1,642 ns).',
+            'Implemented TIM2/TIM6 timer interrupts, UART/I²C DMA streaming from an LSM6DSO IMU, and QEI rollover tracking.',
+            'Synthesized digital logic in Quartus Prime VHDL and compared Tektronix oscilloscope bench waveforms against Multisim simulations.'
+          ],
+          takeaway: 'Checking simulation predictions on an oscilloscope builds practical intuition for noise, grounding, and deterministic hardware timing.'
+        },
+        {
+          id: 'mars-dust',
+          num: '07',
+          categories: ['systems', 'robotics'],
+          status: 'Systems Study',
+          statusClass: 'bg-paper text-muted border-rule',
+          title: 'Planetary Solar Array Dust Mitigation',
+          summary: 'Trade-off study comparing lightweight mechanical wiper arms against electrodynamic dust-repelling coatings for Mars exploration vehicles (~55 g regolith cutting output from ~315 mW to near zero).',
+          metric: '~55 g Dust: ~315 mW → ~0 mW',
+          diagram: `
+            <div class="p-4 border border-rule bg-paper font-mono text-xs text-ink grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 bg-surface border border-rule">
+                <div class="font-semibold mb-1">Mechanical Wiper Arm</div>
+                <div class="text-muted">Direct physical removal; adds actuator mass, moving joints, and abrasion wear.</div>
+              </div>
+              <div class="p-3 bg-surface border border-rule">
+                <div class="font-semibold mb-1">Electrodynamic Coating</div>
+                <div class="text-muted">Low mass with no moving parts; depends on optical transmittance and power budget.</div>
+              </div>
+            </div>`,
+          problem: 'Electrostatic Martian dust accumulates on solar arrays, where roughly ~55 g of regolith can cut output power from ~315 mW down to near zero.',
+          steps: [
+            'Used empirical dust-loss curves (~315 mW dropping to near zero around ~55 g regolith) to frame the energy cost.',
+            'Compared lightweight mechanical wiper arms against electrodynamic dust-repelling coatings on mass, power, and wear trade-offs.'
+          ],
+          takeaway: 'Systems engineering sometimes means picking a coating over an actuator when mass and reliability favor fewer moving parts.'
+        }
+      ];
 
-        <div class="mt-6 space-y-5 text-sm sm:text-base">
-          <div>
-            <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Problem &amp; Constraint</h3>
-            <p class="text-zinc-200 leading-relaxed">${p.problem}</p>
+      // ===================================================================
+      // 3. EXACT 6 DIGITAL ARTWORKS (NO AI DESCRIPTIONS OR STUDY NOTES)
+      // ===================================================================
+      const ARTWORKS = [
+        {
+          id: 'golden-orb',
+          title: 'Golden Orb',
+          category: 'Material Study',
+          medium: 'Digital Painting',
+          src: 'Images/Gold%20orb.png',
+          displayPath: 'Images/Gold orb.png',
+          gradient: 'linear-gradient(135deg, #8C5A1E 0%, #E8B85B 50%, #4A2C0A 100%)',
+          textColor: '#FCFBF8'
+        },
+        {
+          id: 'ruby-orb',
+          title: 'Ruby Orb',
+          category: 'Material Study',
+          medium: 'Digital Painting',
+          src: 'Images/Ruby%20orb.png',
+          displayPath: 'Images/Ruby orb.png',
+          gradient: 'linear-gradient(135deg, #5E111B 0%, #C93A4B 50%, #2E080D 100%)',
+          textColor: '#FCFBF8'
+        },
+        {
+          id: 'pearls',
+          title: 'Pearls',
+          category: 'Material Study',
+          medium: 'Digital Painting',
+          src: 'Images/Pearls.png',
+          displayPath: 'Images/Pearls.png',
+          gradient: 'linear-gradient(135deg, #B7BAC2 0%, #F4F1EC 50%, #8A95A5 100%)',
+          textColor: '#1E2421'
+        },
+        {
+          id: 'juicy-plum',
+          title: 'Juicy Plum',
+          category: 'Still Life',
+          medium: 'Digital Painting',
+          src: 'Images/JuicyPlum.jpg',
+          displayPath: 'Images/JuicyPlum.jpg',
+          gradient: 'linear-gradient(135deg, #4A1942 0%, #A44A75 50%, #2B0F27 100%)',
+          textColor: '#FCFBF8'
+        },
+        {
+          id: 'dahlia',
+          title: 'Dahlia',
+          category: 'Botanical',
+          medium: 'Digital Illustration',
+          src: 'Images/Dahlia.jpg',
+          displayPath: 'Images/Dahlia.jpg',
+          gradient: 'linear-gradient(135deg, #6E1F3A 0%, #DF7394 50%, #F4B6C2 100%)',
+          textColor: '#1E2421'
+        },
+        {
+          id: 'aura',
+          title: 'Aura',
+          category: 'Sketchbook',
+          medium: 'Pencil Sketch',
+          src: 'Images/Aura.png',
+          displayPath: 'Images/Aura.png',
+          gradient: 'linear-gradient(135deg, #D8D5CD 0%, #B8B5AC 50%, #8E8B82 100%)',
+          textColor: '#1E2421'
+        }
+      ];
+
+      // ===================================================================
+      // 4. VIEW SWITCHING (STRICTLY HIDES INACTIVE NAV LINKS)
+      // ===================================================================
+      const engineeringView = document.getElementById('engineeringView');
+      const artView = document.getElementById('artView');
+      const engNavLinks = document.getElementById('engNavLinks');
+      const artNavLinks = document.getElementById('artNavLinks');
+      const mobileEngLinks = document.getElementById('mobileEngLinks');
+      const mobileArtLinks = document.getElementById('mobileArtLinks');
+
+      const tabEngDesktop = document.getElementById('tabEngDesktop');
+      const tabArtDesktop = document.getElementById('tabArtDesktop');
+      const tabEngMobile = document.getElementById('tabEngMobile');
+      const tabArtMobile = document.getElementById('tabArtMobile');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+      function setActiveView(view, updateHash = true) {
+        const isArt = view === 'art';
+
+        if (isArt) {
+          engineeringView.classList.add('hidden');
+          artView.classList.remove('hidden');
+
+          // Desktop sidebar tabs
+          tabArtDesktop.className = 'py-2 px-2 bg-clay text-white font-semibold transition-colors border-l border-ink';
+          tabArtDesktop.setAttribute('aria-selected', 'true');
+          tabEngDesktop.className = 'py-2 px-2 bg-surface text-ink hover:bg-sage font-medium transition-colors';
+          tabEngDesktop.setAttribute('aria-selected', 'false');
+
+          // Mobile tabs
+          tabArtMobile.className = 'px-2.5 py-1 bg-clay text-white font-medium transition-colors';
+          tabArtMobile.setAttribute('aria-selected', 'true');
+          tabEngMobile.className = 'px-2.5 py-1 bg-surface text-ink hover:bg-sage transition-colors';
+          tabEngMobile.setAttribute('aria-selected', 'false');
+
+          // Strict nav link toggle (hidden vs flex)
+          engNavLinks.classList.add('hidden');
+          engNavLinks.classList.remove('flex');
+          artNavLinks.classList.remove('hidden');
+          artNavLinks.classList.add('flex');
+
+          mobileEngLinks.classList.add('hidden');
+          mobileEngLinks.classList.remove('flex');
+          mobileArtLinks.classList.remove('hidden');
+          mobileArtLinks.classList.add('flex');
+
+          if (updateHash) history.replaceState(null, '', '#art');
+        } else {
+          artView.classList.add('hidden');
+          engineeringView.classList.remove('hidden');
+
+          // Desktop sidebar tabs
+          tabEngDesktop.className = 'py-2 px-2 bg-leaf text-white font-semibold transition-colors';
+          tabEngDesktop.setAttribute('aria-selected', 'true');
+          tabArtDesktop.className = 'py-2 px-2 bg-surface text-ink hover:bg-clayTint font-medium transition-colors border-l border-ink';
+          tabArtDesktop.setAttribute('aria-selected', 'false');
+
+          // Mobile tabs
+          tabEngMobile.className = 'px-2.5 py-1 bg-leaf text-white font-medium transition-colors';
+          tabEngMobile.setAttribute('aria-selected', 'true');
+          tabArtMobile.className = 'px-2.5 py-1 bg-surface text-ink hover:bg-clayTint transition-colors';
+          tabArtMobile.setAttribute('aria-selected', 'false');
+
+          // Strict nav link toggle
+          artNavLinks.classList.add('hidden');
+          artNavLinks.classList.remove('flex');
+          engNavLinks.classList.remove('hidden');
+          engNavLinks.classList.add('flex');
+
+          mobileArtLinks.classList.add('hidden');
+          mobileArtLinks.classList.remove('flex');
+          mobileEngLinks.classList.remove('hidden');
+          mobileEngLinks.classList.add('flex');
+
+          if (updateHash && window.location.hash === '#art') {
+            history.replaceState(null, '', window.location.pathname);
+          }
+        }
+
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabEngDesktop.addEventListener('click', () => setActiveView('engineering'));
+      tabArtDesktop.addEventListener('click', () => setActiveView('art'));
+      tabEngMobile.addEventListener('click', () => setActiveView('engineering'));
+      tabArtMobile.addEventListener('click', () => setActiveView('art'));
+      document.getElementById('backToEngBtn').addEventListener('click', () => setActiveView('engineering'));
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // ===================================================================
+      // 5. RENDER PROJECT LEDGER & MODAL
+      // ===================================================================
+      const projectsLedger = document.getElementById('projectsLedger');
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalBody = document.getElementById('modalBody');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function renderProjects(filter = 'all') {
+        const items = filter === 'all'
+          ? PROJECTS
+          : PROJECTS.filter(p => p.categories.includes(filter));
+
+        projectsLedger.innerHTML = items.map(p => `
+          <article data-project-id="${p.id}" tabindex="0" role="button" aria-label="Open details for ${p.title}" class="project-row p-4 sm:p-5 hover:bg-sage/45 cursor-pointer transition-colors grid grid-cols-1 md:grid-cols-[44px_1fr_auto] gap-2 md:gap-5 items-start">
+            <div class="font-mono text-xs font-semibold text-muted md:pt-1">${p.num}</div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-display font-bold text-lg text-ink leading-snug">${p.title}</h3>
+                <span class="px-2 py-0.5 border rounded-[2px] font-mono text-[10px] ${p.statusClass}">${p.status}</span>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">${p.summary}</p>
+            </div>
+            <div class="md:text-right shrink-0 pt-1 md:pt-1 space-y-1">
+              <div class="font-mono text-[11px] text-ink font-medium whitespace-nowrap">${p.metric}</div>
+              <div class="font-mono text-[11px] text-leaf">Open sheet →</div>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.project-row').forEach(row => {
+          const open = () => openProjectModal(row.dataset.projectId);
+          row.addEventListener('click', open);
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              open();
+            }
+          });
+        });
+      }
+
+      function openProjectModal(id) {
+        const p = PROJECTS.find(item => item.id === id);
+        if (!p) return;
+
+        modalBody.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="font-mono text-xs text-muted font-semibold">SHEET ${p.num}</span>
+            <span class="px-2 py-0.5 border rounded-[2px] font-mono text-[10px] ${p.statusClass}">${p.status}</span>
           </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight mb-1.5">${p.title}</h2>
+          <div class="font-mono text-xs text-leaf font-medium mb-5">${p.metric}</div>
 
-          <div>
-            <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Implementation</h3>
-            <ul class="space-y-2.5 text-zinc-300">
-              ${p.approach.map(step => `
-                <li class="flex items-start gap-2.5">
-                  <span class="text-leafLight mt-1">▹</span>
-                  <span class="leading-relaxed">${step}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
+          ${p.diagram}
 
-          <div class="p-4 rounded-xl bg-leaf/10 border border-leaf/30">
-            <h3 class="text-xs font-mono uppercase tracking-wider text-leafLight mb-1">Takeaway</h3>
-            <p class="text-zinc-200 text-sm leading-relaxed">${p.takeaway}</p>
-          </div>
-        </div>
-      `;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // =========================================================================
-    // 5. RENDER DIGITAL ART GALLERY & LIGHTBOX MODAL (CLEAN, NO FLUFF)
-    // =========================================================================
-    const artGrid = document.getElementById('artGrid');
-
-    function renderArtworks() {
-      artGrid.innerHTML = ARTWORKS.map(art => `
-        <article data-art-id="${art.id}" class="art-card cursor-pointer group rounded-xl bg-panel hover:bg-panelHover border border-line hover:border-warmGold/60 overflow-hidden transition-all flex flex-col">
-          <div class="relative aspect-[4/3] w-full bg-canvas border-b border-line overflow-hidden">
-            <img
-              src="${art.imageSrc}"
-              alt="${art.title}"
-              loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-            />
-          </div>
-
-          <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div class="mt-6 space-y-5 text-sm leading-relaxed">
             <div>
-              <h3 class="font-display text-lg font-bold text-cream group-hover:text-warmGold transition-colors">
-                ${art.title}
-              </h3>
-              <div class="text-xs font-mono text-zinc-400 mt-0.5">
-                ${art.medium}
+              <h3 class="font-mono text-[11px] uppercase tracking-wider text-muted font-semibold mb-1.5">Problem &amp; Constraint</h3>
+              <p class="text-ink">${p.problem}</p>
+            </div>
+            <div>
+              <h3 class="font-mono text-[11px] uppercase tracking-wider text-muted font-semibold mb-2">Implementation Notes</h3>
+              <ul class="space-y-2 text-ink/90">
+                ${p.steps.map(s => `<li class="flex items-start gap-2.5"><span class="font-mono text-leaf font-semibold">›</span><span>${s}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 border border-leaf/30 bg-sage/60 rounded-[2px]">
+              <h3 class="font-mono text-[11px] uppercase tracking-wider text-leaf font-semibold mb-1">Takeaway</h3>
+              <p class="text-ink">${p.takeaway}</p>
+            </div>
+          </div>
+        `;
+
+        modalOverlay.classList.remove('hidden');
+        modalOverlay.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.className = 'filter-btn px-2.5 py-1 border border-rule bg-surface text-ink hover:border-ink rounded-[2px]';
+          });
+          btn.className = 'filter-btn px-2.5 py-1 border border-ink bg-ink text-paper rounded-[2px]';
+          renderProjects(btn.dataset.filter);
+        });
+      });
+
+      // ===================================================================
+      // 6. RENDER DIGITAL ART GALLERY & LIGHTBOX (NO AI DESCRIPTIONS)
+      // ===================================================================
+      const artGrid = document.getElementById('artGrid');
+
+      function renderArtworks() {
+        artGrid.innerHTML = ARTWORKS.map(art => `
+          <article data-art-id="${art.id}" tabindex="0" role="button" aria-label="View ${art.title} full size" class="art-frame cursor-pointer border border-rule bg-surface rounded-[2px] overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/3] w-full border-b border-rule overflow-hidden flex items-center justify-center" style="background: ${art.gradient};">
+              <img
+                src="${art.src}"
+                alt="${art.title}"
+                loading="lazy"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center font-mono" style="color: ${art.textColor};">
+                <div class="text-[11px] opacity-90">preview swatch · ${art.displayPath}</div>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded text-[11px] font-mono border shrink-0 ${art.badgeColor}">
-              ${art.category}
-            </span>
-          </div>
-        </article>
-      `).join('');
+            <div class="p-3.5 flex items-baseline justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="font-display font-bold text-base text-ink truncate">${art.title}</h3>
+                <div class="font-mono text-[11px] text-muted">${art.medium}</div>
+              </div>
+              <span class="font-mono text-[10px] text-clay shrink-0">${art.category}</span>
+            </div>
+          </article>
+        `).join('');
 
-      document.querySelectorAll('.art-card').forEach(card => {
-        card.addEventListener('click', () => openArtModal(card.dataset.artId));
-      });
-    }
-
-    function openArtModal(id) {
-      const art = ARTWORKS.find(item => item.id === id);
-      if (!art) return;
-
-      modalContent.innerHTML = `
-        <div class="flex flex-wrap items-center gap-3 mb-4">
-          <h2 class="font-display text-2xl font-bold text-cream">${art.title}</h2>
-          <span class="px-2.5 py-1 rounded text-xs font-mono border ${art.badgeColor}">
-            ${art.category}
-          </span>
-          <span class="text-xs font-mono text-zinc-400">${art.medium}</span>
-        </div>
-
-        <div class="relative w-full rounded-xl bg-canvas border border-line overflow-hidden flex items-center justify-center">
-          <img
-            src="${art.imageSrc}"
-            alt="${art.title}"
-            class="w-full max-h-[75vh] object-contain"
-          />
-        </div>
-      `;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    closeModalBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-    });
-
-    // Category filter interactions
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-leafLight', 'text-canvas', 'font-semibold');
-          b.classList.add('bg-panel', 'text-zinc-300', 'border', 'border-line', 'font-medium');
+        document.querySelectorAll('[data-art-id]').forEach(card => {
+          const open = () => openArtModal(card.dataset.artId);
+          card.addEventListener('click', open);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              open();
+            }
+          });
         });
-        btn.classList.remove('bg-panel', 'text-zinc-300', 'border', 'border-line', 'font-medium');
-        btn.classList.add('bg-leafLight', 'text-canvas', 'font-semibold');
-        renderProjects(btn.dataset.filter);
+      }
+
+      function openArtModal(id) {
+        const art = ARTWORKS.find(item => item.id === id);
+        if (!art) return;
+
+        modalBody.innerHTML = `
+          <div class="flex flex-wrap items-baseline gap-3 mb-4">
+            <h2 class="font-display font-bold text-2xl text-ink">${art.title}</h2>
+            <span class="font-mono text-xs text-clay">${art.category}</span>
+            <span class="font-mono text-xs text-muted">${art.medium}</span>
+          </div>
+          <div class="w-full border border-rule rounded-[2px] overflow-hidden flex items-center justify-center min-h-[280px]" style="background: ${art.gradient};">
+            <img
+              src="${art.src}"
+              alt="${art.title}"
+              class="w-full max-h-[75vh] object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-full py-24 flex-col items-center justify-center p-6 text-center font-mono" style="color: ${art.textColor};">
+              <div class="text-xs opacity-90">preview swatch · ${art.displayPath}</div>
+            </div>
+          </div>
+        `;
+
+        modalOverlay.classList.remove('hidden');
+        modalOverlay.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modalOverlay.classList.add('hidden');
+        modalOverlay.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
       });
-    });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalOverlay.classList.contains('hidden')) closeModal();
+      });
 
-    // Mobile menu toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
+      // ===================================================================
+      // 7. COPY EMAIL TOAST (using execCommand for iFrame compatibility)
+      // ===================================================================
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
 
-    // Clipboard copy with toast notification
-    function copyEmail() {
-      const email = 'varoujarmoudjian2005@gmail.com';
-      navigator.clipboard.writeText(email).catch(() => {
+      function copyEmail() {
+        const email = 'varoujarmoudjian2005@gmail.com';
         const tempInput = document.createElement('input');
         tempInput.value = email;
         document.body.appendChild(tempInput);
         tempInput.select();
-        document.execCommand('copy');
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Graceful no-op
+        }
         document.body.removeChild(tempInput);
+
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2500);
+      }
+
+      ['copyEmailSidebarBtn', 'copyEmailMainBtn', 'copyEmailArtBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', copyEmail);
       });
 
-      const toast = document.getElementById('toast');
-      document.getElementById('toastText').textContent = 'Copied varoujarmoudjian2005@gmail.com';
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2800);
-    }
-
-    document.getElementById('heroCopyEmailBtn').addEventListener('click', copyEmail);
-    document.getElementById('footerCopyEmailBtn').addEventListener('click', copyEmail);
-
-    // Initial render & URL hash check (#art opens Digital Art directly)
-    renderProjects('all');
-    renderArtworks();
-    if (window.location.hash === '#art') {
-      setActiveView('art', false);
-    }
+      // ===================================================================
+      // 8. INITIALIZE
+      // ===================================================================
+      renderProjects('all');
+      renderArtworks();
+      if (window.location.hash === '#art') {
+        setActiveView('art', false);
+      }
+    })();
   </script>
 </body>
 </html>
